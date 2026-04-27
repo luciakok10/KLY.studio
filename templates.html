@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模板一覽｜KLY. studio 柯研所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .filter-bar {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .filter {
+    background: none;
+    border: none;
+    font-family: var(--font-mincho);
+    font-size: 14px;
+    color: var(--ink-dim);
+    cursor: pointer;
+    letter-spacing: 0.25em;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .filter::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .filter:hover { color: var(--ink); }
+  .filter.active { color: var(--accent); }
+  .filter.active::after { width: 100%; }
+  .filter-count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-left: 6px;
+    letter-spacing: 0.15em;
+  }
+
+  .category-section { margin-bottom: 100px; }
+  .category-section:last-child { margin-bottom: 0; }
+
+  .category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .category-header h3 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+  .category-header .en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    color: var(--accent);
+    font-size: 16px;
+    letter-spacing: 0.15em;
+  }
+  .category-header .meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.25em;
+  }
+
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px 40px;
+  }
+  .template-card {
+    cursor: pointer;
+    transition: transform 0.6s ease;
+  }
+  .template-card:hover { transform: translateY(-8px); }
+
+  .template-preview {
+    aspect-ratio: 3/4;
+    background: var(--paper-2);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+  }
+  .template-preview::before {
+    content: '';
+    position: absolute;
+    top: 16px; left: 16px; right: 16px; bottom: 16px;
+    border: 1px solid rgba(26,26,26,0.12);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* 預覽配色 */
+  .preview-food { background: linear-gradient(180deg, rgba(26,26,26,0.2) 0%, rgba(26,26,26,0.05) 40%, rgba(26,26,26,0.7) 100%), linear-gradient(45deg, #8b2e1f, #c25a3d); }
+  .preview-ecom { background: linear-gradient(135deg, #2d2a26 0%, #1a1a1a 100%); }
+  .preview-service { background: linear-gradient(160deg, #4a3530 0%, #8b2e1f 60%, #c25a3d 100%); }
+  .preview-story { background: linear-gradient(180deg, #1a1a1a 0%, #2d2a26 60%, #6b665e 100%); }
+  .preview-sale { background: #8b2e1f; }
+  .preview-social { background: var(--paper); border: 1px solid var(--line); }
+  .preview-social-2 { background: var(--paper-3); }
+  .preview-social-3 { background: linear-gradient(135deg, #ddd5c4, #a08855); }
+  .preview-festival { background: linear-gradient(135deg, #8b2e1f, #6b1f12); }
+  .preview-launch { background: linear-gradient(180deg, #2d2a26, #4a3530); }
+  .preview-knowledge { background: var(--paper-2); border: 1px solid var(--line); }
+  .preview-tech { background: linear-gradient(135deg, #1a1a1a, #2d2a26 50%, #a08855); }
+  .preview-brand { background: linear-gradient(180deg, #1a1a1a 0%, #2d2a26 60%, #a08855 100%); }
+  .preview-product { background: linear-gradient(135deg, #2d2a26, #6b665e); }
+  .preview-founder { background: linear-gradient(180deg, #4a3530 0%, #1a1a1a 100%); }
+  .preview-web { background: var(--paper); border: 1px solid var(--line); }
+  .preview-web-2 { background: linear-gradient(180deg, #f4f1ea, #ddd5c4); }
+  .preview-web-3 { background: linear-gradient(135deg, #ebe6dc, #a08855); }
+  .preview-web-4 { background: linear-gradient(180deg, #2d2a26, #4a3530); }
+  .preview-web-5 { background: var(--paper-2); }
+
+  .preview-inner {
+    position: absolute;
+    inset: 0;
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .preview-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.8);
+  }
+  .preview-light .preview-tag,
+  .preview-social .preview-tag,
+  .preview-social-2 .preview-tag,
+  .preview-knowledge .preview-tag,
+  .preview-web .preview-tag,
+  .preview-web-2 .preview-tag,
+  .preview-web-3 .preview-tag,
+  .preview-web-5 .preview-tag { color: var(--ink-dim); }
+
+  .preview-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .preview-main {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.3;
+    letter-spacing: 0.15em;
+    color: #fff;
+    text-align: center;
+  }
+  .preview-social .preview-main,
+  .preview-social-2 .preview-main,
+  .preview-knowledge .preview-main,
+  .preview-web .preview-main,
+  .preview-web-2 .preview-main,
+  .preview-web-3 .preview-main,
+  .preview-web-5 .preview-main { color: var(--ink); }
+
+  .preview-main-en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 12px;
+    letter-spacing: 0.2em;
+  }
+  .preview-social .preview-main-en,
+  .preview-social-2 .preview-main-en,
+  .preview-knowledge .preview-main-en,
+  .preview-web .preview-main-en,
+  .preview-web-2 .preview-main-en,
+  .preview-web-3 .preview-main-en,
+  .preview-web-5 .preview-main-en { color: var(--accent); }
+
+  .preview-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .preview-duration {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.6);
+  }
+  .preview-social .preview-duration,
+  .preview-social-2 .preview-duration,
+  .preview-knowledge .preview-duration,
+  .preview-web .preview-duration,
+  .preview-web-2 .preview-duration,
+  .preview-web-3 .preview-duration,
+  .preview-web-5 .preview-duration { color: var(--ink-dim); }
+
+  .preview-mark {
+    width: 30px; height: 30px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif-en);
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+  }
+  .preview-social .preview-mark,
+  .preview-social-2 .preview-mark,
+  .preview-knowledge .preview-mark,
+  .preview-web .preview-mark,
+  .preview-web-2 .preview-mark,
+  .preview-web-3 .preview-mark,
+  .preview-web-5 .preview-mark {
+    border-color: var(--line);
+    color: var(--ink-dim);
+  }
+
+  .template-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: start;
+  }
+  .template-id {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    margin-bottom: 12px;
+  }
+  .template-name {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .template-name-en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 16px;
+  }
+  .template-desc {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+  }
+  .template-price {
+    font-family: var(--font-serif-en);
+    text-align: right;
+    line-height: 1.2;
+  }
+  .template-price .currency {
+    font-size: 10px;
+    color: var(--ink-dim);
+    letter-spacing: 0.25em;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .template-price .amount {
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .templates-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 56px;
+    text-align: center;
+    margin-top: 80px;
+  }
+  .templates-cta h3 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .templates-cta p {
+    color: var(--ink-mute);
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: 0.1em;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+  .templates-cta .btn-primary {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .templates-cta .btn-primary::before { background: var(--accent-soft); }
+  .templates-cta .btn-primary:hover { color: var(--paper); }
+
+  @media (max-width: 1024px) {
+    .template-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 880px) {
+    .template-grid { grid-template-columns: 1fr; gap: 48px; }
+    .category-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .templates-cta { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+    <span class="logo-tc">柯研所</span>
+  </a>
+  <div class="nav-links">
+    <a href="templates.html">模板</a>
+    <a href="films.html">影像作品</a>
+    <a href="graphic.html">平面作品</a>
+    <a href="bundles.html">組合方案</a>
+    <a href="about.html">關於</a>
+  </div>
+  <a href="contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="index.html">首頁</a>
+  <a href="templates.html">模板一覽</a>
+  <a href="films.html">影像作品</a>
+  <a href="graphic.html">平面作品</a>
+  <a href="bundles.html">組合方案</a>
+  <a href="about.html">關於工作室</a>
+  <a href="process.html">服務流程</a>
+  <a href="contact.html">聯絡我們</a>
+</div>
+
+<!-- ===== PAGE HEADER ===== -->
+<header class="page-header">
+  <div class="page-header-bg-text">Templates</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="sep">/</span>
+      <span class="current">模板一覽</span>
+    </div>
+    <div class="page-num">— 02</div>
+    <div class="page-label-en">TEMPLATE COLLECTION</div>
+    <h1 class="page-title">模板一覽<span class="em-en">Collection</span></h1>
+    <p class="page-desc">四大系列,二十餘種模板。從餐飲、電商、服務業到個人品牌,可依用途自由挑選。每一個模板皆附完整預覽,所見即所得。</p>
+  </div>
+</header>
+
+<!-- ===== TEMPLATES BODY ===== -->
+<section style="padding-top: 60px;">
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter active" data-filter="all">全部 <span class="filter-count">20</span></button>
+      <button class="filter" data-filter="video">短影音 <span class="filter-count">05</span></button>
+      <button class="filter" data-filter="social">社群貼文 <span class="filter-count">05</span></button>
+      <button class="filter" data-filter="brand">品牌影片 <span class="filter-count">04</span></button>
+      <button class="filter" data-filter="web">網站頁面 <span class="filter-count">05</span></button>
+    </div>
+
+    <!-- 短影音 -->
+    <div class="category-section" id="video">
+      <div class="category-header">
+        <div>
+          <h3>短影音系列</h3>
+          <span class="en">Short Video Templates · V Series</span>
+        </div>
+        <span class="meta">5 TEMPLATES · NTD 2,200 — 5,800</span>
+      </div>
+      <div class="template-grid">
+        <div class="template-card" data-cat="video">
+          <div class="template-preview preview-food">
+            <div class="preview-inner">
+              <span class="preview-tag">V—01 · SHORT VIDEO</span>
+              <div class="preview-body">
+                <div class="preview-main">美味</div>
+                <div class="preview-main-en">Food Reels</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">15—30 SEC</span>
+                <span class="preview-mark">01</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">V — 01</div>
+              <h3 class="template-name">美食誘惑</h3>
+              <div class="template-name-en">Food Reels</div>
+              <p class="template-desc">為餐飲、飲料、甜點打造的直式短片,以光影與食材質感誘人駐足。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">2,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="video">
+          <div class="template-preview preview-ecom">
+            <div class="preview-inner">
+              <span class="preview-tag">V—02 · SHORT VIDEO</span>
+              <div class="preview-body">
+                <div class="preview-main">開箱</div>
+                <div class="preview-main-en">Unbox Hype</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">30 SEC</span>
+                <span class="preview-mark">02</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">V — 02</div>
+              <h3 class="template-name">產品開箱</h3>
+              <div class="template-name-en">Unbox Hype</div>
+              <p class="template-desc">電商、3C、美妝專用,節奏明快,讓產品在十五秒內烙印於觀者心中。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">3,200</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="video">
+          <div class="template-preview preview-service">
+            <div class="preview-inner">
+              <span class="preview-tag">V—03 · SHORT VIDEO</span>
+              <div class="preview-body">
+                <div class="preview-main">蛻變</div>
+                <div class="preview-main-en">Before & After</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">30 SEC</span>
+                <span class="preview-mark">03</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">V — 03</div>
+              <h3 class="template-name">服務體驗</h3>
+              <div class="template-name-en">Before & After</div>
+              <p class="template-desc">美業、健身、醫美專用,前後對比結構,真實見證最能打動人心。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">3,500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="video">
+          <div class="template-preview preview-story">
+            <div class="preview-inner">
+              <span class="preview-tag">V—04 · SHORT VIDEO</span>
+              <div class="preview-body">
+                <div class="preview-main">敘事</div>
+                <div class="preview-main-en">Brand Story 60s</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">60 SEC</span>
+                <span class="preview-mark">04</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">V — 04</div>
+              <h3 class="template-name">品牌故事</h3>
+              <div class="template-name-en">Brand Story 60s</div>
+              <p class="template-desc">六十秒的品牌敘事直式短片,適合形象推廣與社群品牌介紹。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">5,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="video">
+          <div class="template-preview preview-sale">
+            <div class="preview-inner">
+              <span class="preview-tag">V—05 · SHORT VIDEO</span>
+              <div class="preview-body">
+                <div class="preview-main">限定</div>
+                <div class="preview-main-en">Sale Alert</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">15 SEC</span>
+                <span class="preview-mark">05</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">V — 05</div>
+              <h3 class="template-name">限時促銷</h3>
+              <div class="template-name-en">Sale Alert</div>
+              <p class="template-desc">十五秒的瞬間告知,週年慶、黃金檔期、限時閃購首選模板。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">2,200</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 社群貼文 -->
+    <div class="category-section" id="social">
+      <div class="category-header">
+        <div>
+          <h3>社群貼文系列</h3>
+          <span class="en">Social Post Templates · S Series</span>
+        </div>
+        <span class="meta">5 TEMPLATES · NTD 2,800 — 6,800</span>
+      </div>
+      <div class="template-grid">
+        <div class="template-card" data-cat="social">
+          <div class="template-preview preview-social">
+            <div class="preview-inner">
+              <span class="preview-tag">S—01 · SOCIAL</span>
+              <div class="preview-body">
+                <div class="preview-main">月刊</div>
+                <div class="preview-main-en">Food Set</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">30 PCS</span>
+                <span class="preview-mark">06</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">S — 01</div>
+              <h3 class="template-name">月度貼文集 · 餐飲版</h3>
+              <div class="template-name-en">Monthly Set · Food</div>
+              <p class="template-desc">三十張社群貼文版型,五種構圖風格,附 Canva 可編輯檔案。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">6,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="social">
+          <div class="template-preview preview-social-2">
+            <div class="preview-inner">
+              <span class="preview-tag">S—02 · SOCIAL</span>
+              <div class="preview-body">
+                <div class="preview-main">月刊</div>
+                <div class="preview-main-en">E-com Set</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">30 PCS</span>
+                <span class="preview-mark">07</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">S — 02</div>
+              <h3 class="template-name">月度貼文集 · 電商版</h3>
+              <div class="template-name-en">Monthly Set · E-com</div>
+              <p class="template-desc">電商品牌專用,三十張貼文涵蓋新品、促銷、見證、節慶。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">6,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="social">
+          <div class="template-preview preview-festival">
+            <div class="preview-inner">
+              <span class="preview-tag">S—03 · SOCIAL</span>
+              <div class="preview-body">
+                <div class="preview-main">節慶</div>
+                <div class="preview-main-en">Festival Pack</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">10 PCS</span>
+                <span class="preview-mark">08</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">S — 03</div>
+              <h3 class="template-name">節慶檔期包</h3>
+              <div class="template-name-en">Festival Pack</div>
+              <p class="template-desc">針對單一節慶或檔期,十張完整貼文素材包,可即時上架使用。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">2,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="social">
+          <div class="template-preview preview-launch">
+            <div class="preview-inner">
+              <span class="preview-tag">S—04 · SOCIAL</span>
+              <div class="preview-body">
+                <div class="preview-main">新品</div>
+                <div class="preview-main-en">Launch Pack</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">8+1 PCS</span>
+                <span class="preview-mark">09</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">S — 04</div>
+              <h3 class="template-name">新品上市包</h3>
+              <div class="template-name-en">Product Launch Pack</div>
+              <p class="template-desc">八張貼文 + 一支介紹影片,完整新品宣傳組合。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">4,200</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="social">
+          <div class="template-preview preview-knowledge">
+            <div class="preview-inner">
+              <span class="preview-tag">S—05 · SOCIAL</span>
+              <div class="preview-body">
+                <div class="preview-main">知識</div>
+                <div class="preview-main-en">Carousel</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">10 SETS</span>
+                <span class="preview-mark">10</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">S — 05</div>
+              <h3 class="template-name">知識型貼文</h3>
+              <div class="template-name-en">Knowledge Carousel</div>
+              <p class="template-desc">十組輪播貼文模板,適合自媒體與專業服務業內容經營。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">5,500</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 品牌影片 -->
+    <div class="category-section" id="brand">
+      <div class="category-header">
+        <div>
+          <h3>品牌影片系列</h3>
+          <span class="en">Brand Film Templates · B Series</span>
+        </div>
+        <span class="meta">4 TEMPLATES · NTD 5,800 — 12,000</span>
+      </div>
+      <div class="template-grid">
+        <div class="template-card" data-cat="brand">
+          <div class="template-preview preview-tech">
+            <div class="preview-inner">
+              <span class="preview-tag">B—01 · BRAND FILM</span>
+              <div class="preview-body">
+                <div class="preview-main">功能</div>
+                <div class="preview-main-en">Tech Demo</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">30 SEC · 16:9</span>
+                <span class="preview-mark">11</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">B — 01</div>
+              <h3 class="template-name">產品功能片</h3>
+              <div class="template-name-en">Tech Demo</div>
+              <p class="template-desc">三十秒清晰展示產品核心功能,適用於電商商品頁與廣告投放。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">6,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="brand">
+          <div class="template-preview preview-brand">
+            <div class="preview-inner">
+              <span class="preview-tag">B—02 · BRAND FILM</span>
+              <div class="preview-body">
+                <div class="preview-main">故事</div>
+                <div class="preview-main-en">Brand Story</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">60—90 SEC</span>
+                <span class="preview-mark">12</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">B — 02</div>
+              <h3 class="template-name">品牌故事</h3>
+              <div class="template-name-en">Brand Story Film</div>
+              <p class="template-desc">六十至九十秒的敘事片,結構化節奏與電影感調色,道出品牌靈魂。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">12,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="brand">
+          <div class="template-preview preview-product">
+            <div class="preview-inner">
+              <span class="preview-tag">B—03 · BRAND FILM</span>
+              <div class="preview-body">
+                <div class="preview-main">商品</div>
+                <div class="preview-main-en">Product Page</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">30—45 SEC</span>
+                <span class="preview-mark">13</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">B — 03</div>
+              <h3 class="template-name">電商商品介紹</h3>
+              <div class="template-name-en">E-com Product Film</div>
+              <p class="template-desc">三十至四十五秒的電商專用商品介紹片,可投放廣告或上架商品頁。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">5,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="brand">
+          <div class="template-preview preview-founder">
+            <div class="preview-inner">
+              <span class="preview-tag">B—04 · BRAND FILM</span>
+              <div class="preview-body">
+                <div class="preview-main">人物</div>
+                <div class="preview-main-en">Founder Story</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">60 SEC</span>
+                <span class="preview-mark">14</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">B — 04</div>
+              <h3 class="template-name">創辦人訪談</h3>
+              <div class="template-name-en">Founder Story</div>
+              <p class="template-desc">六十秒的人物訪談影片,以人為核心傳遞品牌信念與初衷。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">9,800</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 網站頁面 -->
+    <div class="category-section" id="web">
+      <div class="category-header">
+        <div>
+          <h3>網站頁面系列</h3>
+          <span class="en">Landing Page Templates · W Series</span>
+        </div>
+        <span class="meta">5 TEMPLATES · NTD 9,800 — 15,000</span>
+      </div>
+      <div class="template-grid">
+        <div class="template-card" data-cat="web">
+          <div class="template-preview preview-web">
+            <div class="preview-inner">
+              <span class="preview-tag">W—01 · FRAMER</span>
+              <div class="preview-body">
+                <div class="preview-main">店舖</div>
+                <div class="preview-main-en">Restaurant</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">ONE-PAGER</span>
+                <span class="preview-mark">15</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">W — 01</div>
+              <h3 class="template-name">餐飲店舖網站</h3>
+              <div class="template-name-en">Restaurant Landing</div>
+              <p class="template-desc">Framer 一頁式網站,內建菜單、預約、地圖與 Instagram 串接。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">12,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="web">
+          <div class="template-preview preview-web-2">
+            <div class="preview-inner">
+              <span class="preview-tag">W—02 · FRAMER</span>
+              <div class="preview-body">
+                <div class="preview-main">電商</div>
+                <div class="preview-main-en">D2C Brand</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">ONE-PAGER</span>
+                <span class="preview-mark">16</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">W — 02</div>
+              <h3 class="template-name">電商品牌網站</h3>
+              <div class="template-name-en">D2C Brand Site</div>
+              <p class="template-desc">適合單品牌電商,內建產品展示、信任見證、購買引導區塊。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">15,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="web">
+          <div class="template-preview preview-web-3">
+            <div class="preview-inner">
+              <span class="preview-tag">W—03 · FRAMER</span>
+              <div class="preview-body">
+                <div class="preview-main">課程</div>
+                <div class="preview-main-en">Course Landing</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">ONE-PAGER</span>
+                <span class="preview-mark">17</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">W — 03</div>
+              <h3 class="template-name">課程招生頁</h3>
+              <div class="template-name-en">Course Landing</div>
+              <p class="template-desc">線上或實體課程專用,完整招生轉換結構,內建報名表單。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">15,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="web">
+          <div class="template-preview preview-web-4">
+            <div class="preview-inner">
+              <span class="preview-tag">W—04 · FRAMER</span>
+              <div class="preview-body">
+                <div class="preview-main">活動</div>
+                <div class="preview-main-en">Event Page</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">ONE-PAGER</span>
+                <span class="preview-mark">18</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">W — 04</div>
+              <h3 class="template-name">活動報名頁</h3>
+              <div class="template-name-en">Event Landing</div>
+              <p class="template-desc">單次活動、發表會、展覽專用,簡潔流暢的報名引導頁。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">9,800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-card" data-cat="web">
+          <div class="template-preview preview-web-5">
+            <div class="preview-inner">
+              <span class="preview-tag">W—05 · FRAMER</span>
+              <div class="preview-body">
+                <div class="preview-main">個人</div>
+                <div class="preview-main-en">Portfolio</div>
+              </div>
+              <div class="preview-footer-row">
+                <span class="preview-duration">ONE-PAGER</span>
+                <span class="preview-mark">19</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-info">
+            <div>
+              <div class="template-id">W — 05</div>
+              <h3 class="template-name">個人品牌作品集</h3>
+              <div class="template-name-en">Personal Portfolio</div>
+              <p class="template-desc">接案者、創作者、自由工作者專用,完整呈現作品與服務。</p>
+            </div>
+            <div class="template-price">
+              <span class="currency">NTD</span>
+              <span class="amount">9,800</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <div class="container">
+    <div class="templates-cta">
+      <h3>找不到合適的模板?</h3>
+      <p>我們也提供完全客製化的設計服務,可依照您的品牌需求規劃專屬內容。<br>或者選擇套餐方案,一次備齊所有素材。</p>
+      <div class="hero-actions" style="justify-content:center; gap: 24px; flex-wrap: wrap;">
+        <a href="bundles.html" class="btn-primary"><span>查看組合方案</span><span>→</span></a>
+        <a href="contact.html" class="btn-link">客製化諮詢 <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+        <span class="logo-tc">柯研所</span>
+      </a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col">
+      <h5>SHOP</h5>
+      <ul>
+        <li><a href="templates.html">模板一覽</a></li>
+        <li><a href="bundles.html">組合方案</a></li>
+        <li><a href="process.html">服務流程</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>WORKS</h5>
+      <ul>
+        <li><a href="films.html">影像作品</a></li>
+        <li><a href="graphic.html">平面作品</a></li>
+        <li><a href="about.html">關於工作室</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <ul>
+        <li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li>
+        <li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li>
+        <li><a href="contact.html">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span>
+    <span>MADE IN TAICHUNG</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Filter
+  document.querySelectorAll('.filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.category-section').forEach(section => {
+        if (filter === 'all' || section.id === filter) {
+          section.style.display = '';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Auto-scroll to anchor
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target) {
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+    }
+  }
+</script>
+
+</body>
+</html>

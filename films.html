@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>影像作品｜KLY. studio 柯研所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .hero-feature {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 80px 56px;
+  }
+  .hero-feature-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-feature-video {
+    aspect-ratio: 16/9;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .hero-feature-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-feature-video .play-large {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 88px; height: 88px;
+    border: 2px solid rgba(244, 241, 234, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 26, 26, 0.4);
+    backdrop-filter: blur(6px);
+    transition: all 0.4s;
+    z-index: 2;
+  }
+  .hero-feature-video:hover .play-large {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  .hero-feature-video .play-large::after {
+    content: '';
+    width: 0; height: 0;
+    border-left: 18px solid var(--paper);
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 6px;
+  }
+  .hero-feature-info .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    margin-bottom: 16px;
+  }
+  .hero-feature-info h2 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+  .hero-feature-info p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 32px;
+  }
+  .hero-feature-loading {
+    text-align: center;
+    padding: 80px 0;
+    font-family: var(--font-mincho);
+    color: var(--ink-mute);
+    letter-spacing: 0.2em;
+  }
+
+  /* Category filter */
+  .yt-filter-bar {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .yt-filter {
+    background: none;
+    border: none;
+    font-family: var(--font-mincho);
+    font-size: 14px;
+    color: var(--ink-dim);
+    cursor: pointer;
+    letter-spacing: 0.25em;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .yt-filter::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .yt-filter:hover { color: var(--ink); }
+  .yt-filter.active { color: var(--accent); }
+  .yt-filter.active::after { width: 100%; }
+
+  /* All videos grid */
+  .yt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 32px;
+  }
+  .yt-card {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  .yt-card:hover { transform: translateY(-6px); }
+  .yt-thumb {
+    aspect-ratio: 16/9;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .yt-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .yt-card:hover .yt-thumb img { transform: scale(1.06); }
+  .yt-play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px; height: 56px;
+    border: 1.5px solid rgba(244, 241, 234, 0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 26, 26, 0.4);
+    backdrop-filter: blur(4px);
+    transition: all 0.4s;
+    z-index: 2;
+  }
+  .yt-card:hover .yt-play {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  .yt-play::after {
+    content: '';
+    width: 0; height: 0;
+    border-left: 12px solid var(--paper);
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    margin-left: 3px;
+  }
+  .yt-num {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--paper);
+    letter-spacing: 0.2em;
+    background: rgba(0,0,0,0.5);
+    padding: 4px 10px;
+    backdrop-filter: blur(4px);
+    z-index: 2;
+  }
+  .yt-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    margin-bottom: 12px;
+  }
+  .yt-title {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .yt-loading {
+    text-align: center;
+    padding: 120px 0;
+    font-family: var(--font-mincho);
+    color: var(--ink-mute);
+    letter-spacing: 0.2em;
+    grid-column: 1 / -1;
+  }
+
+  /* About channel section */
+  .channel-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 56px;
+  }
+  .channel-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .channel-info .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-soft);
+    letter-spacing: 0.35em;
+    margin-bottom: 24px;
+  }
+  .channel-info h2 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    margin-bottom: 32px;
+  }
+  .channel-info p {
+    font-size: 15px;
+    line-height: 2.2;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+  }
+  .channel-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .channel-stat {
+    padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .channel-stat .num {
+    font-family: var(--font-serif-en);
+    font-size: 36px;
+    color: var(--accent-soft);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .channel-stat .label-tc {
+    font-family: var(--font-mincho);
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: 0.25em;
+  }
+  .channel-visual {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #2d2a26, #4a3530, #8b2e1f);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .channel-visual::before {
+    content: '柯';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mincho);
+    font-size: 320px;
+    font-weight: 600;
+    color: rgba(244, 241, 234, 0.06);
+    line-height: 1;
+  }
+  .channel-visual-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .channel-visual .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(244, 241, 234, 0.7);
+    letter-spacing: 0.3em;
+  }
+  .channel-visual .name-block {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    color: var(--paper);
+  }
+  .channel-visual .name-block .name-tc {
+    font-size: 36px;
+    letter-spacing: 0.2em;
+    line-height: 1.3;
+  }
+  .channel-visual .name-block .name-en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(244,241,234,0.7);
+    margin-top: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-feature-grid { grid-template-columns: 1fr; gap: 40px; }
+    .yt-grid { grid-template-columns: repeat(2, 1fr); }
+    .channel-grid { grid-template-columns: 1fr; gap: 60px; }
+  }
+  @media (max-width: 880px) {
+    .hero-feature { padding: 60px 24px; }
+    .yt-grid { grid-template-columns: 1fr; gap: 32px; }
+    .channel-section { padding: 80px 24px; }
+    .channel-stats { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .channel-visual { max-width: 380px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+    <span class="logo-tc">柯研所</span>
+  </a>
+  <div class="nav-links">
+    <a href="templates.html">模板</a>
+    <a href="films.html">影像作品</a>
+    <a href="graphic.html">平面作品</a>
+    <a href="bundles.html">組合方案</a>
+    <a href="about.html">關於</a>
+  </div>
+  <a href="contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="index.html">首頁</a>
+  <a href="templates.html">模板一覽</a>
+  <a href="films.html">影像作品</a>
+  <a href="graphic.html">平面作品</a>
+  <a href="bundles.html">組合方案</a>
+  <a href="about.html">關於工作室</a>
+  <a href="process.html">服務流程</a>
+  <a href="contact.html">聯絡我們</a>
+</div>
+
+<!-- ===== PAGE HEADER ===== -->
+<header class="page-header">
+  <div class="page-header-bg-text">Films</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="sep">/</span>
+      <span class="current">影像作品</span>
+    </div>
+    <div class="page-num">— 03</div>
+    <div class="page-label-en">FILM WORKS</div>
+    <h1 class="page-title">影像作品<span class="em-en">Films</span></h1>
+    <p class="page-desc">自 YouTube 頻道「柯奕伶」即時同步,每一支新作品上線皆會自動更新於此。從短影音、品牌形象到產品介紹,皆為工作室親手仕立的影像紀錄。</p>
+  </div>
+</header>
+
+<!-- ===== FEATURED LATEST ===== -->
+<section class="hero-feature">
+  <div id="yt-feature" class="hero-feature-loading">
+    <span style="font-family: var(--font-mincho); letter-spacing: 0.3em;">載入最新作品中⋯</span>
+  </div>
+</section>
+
+<!-- ===== ALL VIDEOS ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 02</div>
+        <div class="section-label-en">ALL FILMS</div>
+        <h2 class="section-title">所有影像作品<span class="em-en">Archive</span></h2>
+      </div>
+      <p class="section-desc">點選任一作品可前往 YouTube 觀看完整內容。</p>
+    </div>
+
+    <div class="yt-filter-bar">
+      <button class="yt-filter active">全部</button>
+      <button class="yt-filter">最新</button>
+      <button class="yt-filter">短影音</button>
+      <button class="yt-filter">品牌影片</button>
+    </div>
+
+    <div id="yt-all" class="yt-grid">
+      <div class="yt-loading">
+        <span style="font-family: var(--font-mincho); letter-spacing: 0.3em;">載入中⋯</span>
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-top: 80px;">
+      <a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank" rel="noopener" class="btn-primary">
+        <span>前往 YouTube 頻道</span><span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT CHANNEL ===== -->
+<section class="channel-section">
+  <div class="channel-grid">
+    <div class="channel-info">
+      <div class="label">ABOUT THE CREATOR</div>
+      <h2>關於影像創作者<br>柯奕伶</h2>
+      <p>
+        正職剪輯拍攝邁入第二年,平面設計出身。<br>
+        擅長將靜態的設計直覺融入動態影像,<br>
+        以結構化的剪輯與細膩的色彩,<br>
+        為品牌打磨出值得駐足的影像作品。
+      </p>
+      <a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank" rel="noopener" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">
+        訂閱 YouTube 頻道 <span class="arrow">→</span>
+      </a>
+      <div class="channel-stats" style="margin-top: 56px;">
+        <div class="channel-stat">
+          <div class="num">1.5</div>
+          <div class="label-tc">年資 / 年</div>
+        </div>
+        <div class="channel-stat">
+          <div class="num">∞</div>
+          <div class="label-tc">作品累積</div>
+        </div>
+        <div class="channel-stat">
+          <div class="num">24h</div>
+          <div class="label-tc">回覆時效</div>
+        </div>
+      </div>
+    </div>
+    <div class="channel-visual">
+      <div class="channel-visual-overlay">
+        <span class="tag">VISUAL CREATOR · TAICHUNG</span>
+        <div class="name-block">
+          <div class="name-tc">柯奕伶</div>
+          <div class="name-en">Ke Yi-Ling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+        <span class="logo-tc">柯研所</span>
+      </a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col">
+      <h5>SHOP</h5>
+      <ul>
+        <li><a href="templates.html">模板一覽</a></li>
+        <li><a href="bundles.html">組合方案</a></li>
+        <li><a href="process.html">服務流程</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>WORKS</h5>
+      <ul>
+        <li><a href="films.html">影像作品</a></li>
+        <li><a href="graphic.html">平面作品</a></li>
+        <li><a href="about.html">關於工作室</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <ul>
+        <li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li>
+        <li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li>
+        <li><a href="contact.html">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span>
+    <span>MADE IN TAICHUNG</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  const CHANNEL_ID = 'UCkIWM5aOkpM809D_pqWttJQ';
+  const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+  const RSS_TO_JSON = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}`;
+
+  async function loadVideos() {
+    const featureBox = document.getElementById('yt-feature');
+    const allBox = document.getElementById('yt-all');
+
+    try {
+      const res = await fetch(RSS_TO_JSON);
+      const data = await res.json();
+      if (!data.items || data.items.length === 0) throw new Error('No videos');
+
+      const videos = data.items;
+
+      // Featured (最新一支)
+      const latest = videos[0];
+      const latestId = latest.guid.split(':').pop();
+      const latestThumb = `https://i.ytimg.com/vi/${latestId}/maxresdefault.jpg`;
+      const latestDate = new Date(latest.pubDate).toLocaleDateString('zh-TW', {
+        year: 'numeric', month: '2-digit', day: '2-digit'
+      }).replace(/\//g, '.');
+
+      featureBox.classList.remove('hero-feature-loading');
+      featureBox.className = 'hero-feature';
+      featureBox.innerHTML = `
+        <div class="hero-feature-grid">
+          <a href="${latest.link}" target="_blank" rel="noopener" class="hero-feature-video">
+            <img src="${latestThumb}" alt="${latest.title}" onerror="this.src='https://i.ytimg.com/vi/${latestId}/hqdefault.jpg'">
+            <div class="play-large"></div>
+          </a>
+          <div class="hero-feature-info">
+            <div class="label">LATEST · ${latestDate}</div>
+            <h2>${latest.title}</h2>
+            <p>最新上線的影像作品。點擊左方畫面即可前往 YouTube 觀看完整影片。</p>
+            <a href="${latest.link}" target="_blank" rel="noopener" class="btn-link">
+              觀看完整影片 <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      `;
+
+      // All videos (扣除已展示的最新一支,顯示其餘)
+      const others = videos.slice(1, 13);
+      if (others.length > 0) {
+        allBox.innerHTML = others.map((v, idx) => {
+          const videoId = v.guid.split(':').pop();
+          const thumb = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+          const date = new Date(v.pubDate).toLocaleDateString('zh-TW', {
+            year: 'numeric', month: '2-digit', day: '2-digit'
+          }).replace(/\//g, '.');
+          const num = String(idx + 2).padStart(2, '0');
+
+          return `
+            <a href="${v.link}" target="_blank" rel="noopener" class="yt-card">
+              <div class="yt-thumb">
+                <span class="yt-num">No.${num}</span>
+                <img src="${thumb}" alt="${v.title}" loading="lazy">
+                <div class="yt-play"></div>
+              </div>
+              <div class="yt-meta">${date} · YOUTUBE</div>
+              <div class="yt-title">${v.title}</div>
+            </a>
+          `;
+        }).join('');
+      } else {
+        allBox.innerHTML = '<div class="yt-loading">尚無更多作品</div>';
+      }
+    } catch (err) {
+      console.error('YouTube error:', err);
+      featureBox.innerHTML = `<div style="text-align:center; padding: 60px 0; font-family: var(--font-mincho); color: var(--ink-dim);">目前無法載入影片,請<a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank" style="color: var(--accent);">前往 YouTube 頻道</a>。</div>`;
+      allBox.innerHTML = '';
+    }
+  }
+  loadVideos();
+</script>
+
+</body>
+</html>

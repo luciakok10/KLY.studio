@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平面作品｜KLY. studio 柯研所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .gallery-filter {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .g-filter {
+    background: none;
+    border: none;
+    font-family: var(--font-mincho);
+    font-size: 14px;
+    color: var(--ink-dim);
+    cursor: pointer;
+    letter-spacing: 0.25em;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .g-filter::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .g-filter:hover { color: var(--ink); }
+  .g-filter.active { color: var(--accent); }
+  .g-filter.active::after { width: 100%; }
+
+  /* Masonry-style works grid */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 180px;
+    gap: 16px;
+  }
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--line-soft);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.5s ease;
+  }
+  .work-card:hover { transform: scale(0.99); }
+
+  /* 多種尺寸組合 */
+  .work-card.size-lg { grid-column: span 6; grid-row: span 2; }
+  .work-card.size-md { grid-column: span 4; grid-row: span 2; }
+  .work-card.size-sm { grid-column: span 3; grid-row: span 2; }
+  .work-card.size-wide { grid-column: span 8; grid-row: span 2; }
+  .work-card.size-tall { grid-column: span 4; grid-row: span 3; }
+  .work-card.size-square { grid-column: span 4; grid-row: span 2; }
+  .work-card.size-feature { grid-column: span 6; grid-row: span 3; }
+
+  .work-img {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.8s ease, filter 0.4s ease;
+  }
+  .work-card:hover .work-img {
+    transform: scale(1.06);
+    filter: brightness(0.65);
+  }
+
+  /* 視覺占位漸層（之後可替換為真實圖片）*/
+  .work-img.w1 { background: linear-gradient(135deg, #2d2a26, #4a3530, #8b2e1f); }
+  .work-img.w2 { background: linear-gradient(180deg, #f4f1ea 0%, #d4c7a8 100%); }
+  .work-img.w3 { background: linear-gradient(45deg, #1a1a1a, #2d2a26 50%, #6b665e); }
+  .work-img.w4 { background: linear-gradient(135deg, #8b2e1f, #c25a3d); }
+  .work-img.w5 { background: linear-gradient(180deg, #ebe6dc, #a08855); }
+  .work-img.w6 { background: linear-gradient(135deg, #2d2a26, #6b665e, #a39d92); }
+  .work-img.w7 { background: linear-gradient(160deg, #4a3530, #8b2e1f, #ddd5c4); }
+  .work-img.w8 { background: linear-gradient(180deg, #1a1a1a 30%, #4a3530); }
+  .work-img.w9 { background: linear-gradient(135deg, #ebe6dc, #d8d2c5); }
+  .work-img.w10 { background: linear-gradient(180deg, #a08855, #4a3530); }
+
+  .work-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+    color: var(--paper);
+  }
+  .work-overlay-light {
+    color: var(--ink) !important;
+  }
+  .work-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    opacity: 0.85;
+  }
+  .work-meta-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .work-title {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+  }
+  .work-card.size-feature .work-title,
+  .work-card.size-lg .work-title { font-size: 26px; }
+  .work-title-en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 12px;
+    margin-top: 4px;
+    opacity: 0.7;
+    letter-spacing: 0.15em;
+  }
+  .work-arrow {
+    width: 32px;
+    height: 32px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    transition: all 0.3s;
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+  .work-card:hover .work-arrow {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+    opacity: 1;
+  }
+
+  /* Categories info section */
+  .categories-section {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .cat-item {
+    padding: 56px 40px;
+    border-right: 1px solid var(--line);
+  }
+  .cat-item:nth-child(3n) { border-right: none; }
+  .cat-item:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .cat-num {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: 0.1em;
+  }
+  .cat-item h3 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+  .cat-item .en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .cat-item p {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* Behance CTA */
+  .behance-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .behance-cta::before {
+    content: 'Be';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 360px;
+    color: rgba(244,241,234,0.04);
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .behance-cta-content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .behance-cta h2 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    margin-bottom: 32px;
+    color: var(--paper);
+  }
+  .behance-cta h2 .em-en {
+    color: var(--accent-soft);
+    font-style: italic;
+    font-family: var(--font-serif-en);
+    font-weight: 500;
+  }
+  .behance-cta p {
+    color: var(--ink-mute);
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: 0.1em;
+    margin-bottom: 48px;
+  }
+  .behance-cta .btn-primary {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .behance-cta .btn-primary::before { background: var(--accent-soft); }
+  .behance-cta .btn-primary:hover { color: var(--paper); }
+
+  @media (max-width: 1024px) {
+    .works-grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 200px; }
+    .work-card.size-lg, .work-card.size-feature { grid-column: span 6; }
+    .work-card.size-md, .work-card.size-square { grid-column: span 3; }
+    .work-card.size-sm { grid-column: span 3; }
+    .work-card.size-wide { grid-column: span 6; }
+    .work-card.size-tall { grid-column: span 6; grid-row: span 2; }
+    .cat-grid { grid-template-columns: 1fr 1fr; }
+    .cat-item:nth-child(3n) { border-right: 1px solid var(--line); }
+    .cat-item:nth-child(2n) { border-right: none; }
+    .cat-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 880px) {
+    .works-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; gap: 12px; }
+    .work-card.size-lg, .work-card.size-md, .work-card.size-sm,
+    .work-card.size-wide, .work-card.size-tall, .work-card.size-square,
+    .work-card.size-feature {
+      grid-column: span 1; grid-row: span 1;
+    }
+    .cat-grid { grid-template-columns: 1fr; }
+    .cat-item { border-right: none !important; }
+    .cat-item:not(:first-child) { border-top: 1px solid var(--line); }
+    .behance-cta { padding: 70px 24px; }
+    .behance-cta::before { font-size: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+    <span class="logo-tc">柯研所</span>
+  </a>
+  <div class="nav-links">
+    <a href="templates.html">模板</a>
+    <a href="films.html">影像作品</a>
+    <a href="graphic.html">平面作品</a>
+    <a href="bundles.html">組合方案</a>
+    <a href="about.html">關於</a>
+  </div>
+  <a href="contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="index.html">首頁</a>
+  <a href="templates.html">模板一覽</a>
+  <a href="films.html">影像作品</a>
+  <a href="graphic.html">平面作品</a>
+  <a href="bundles.html">組合方案</a>
+  <a href="about.html">關於工作室</a>
+  <a href="process.html">服務流程</a>
+  <a href="contact.html">聯絡我們</a>
+</div>
+
+<!-- ===== PAGE HEADER ===== -->
+<header class="page-header">
+  <div class="page-header-bg-text">Graphic</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="sep">/</span>
+      <span class="current">平面作品</span>
+    </div>
+    <div class="page-num">— 04</div>
+    <div class="page-label-en">GRAPHIC DESIGN WORKS</div>
+    <h1 class="page-title">平面作品<span class="em-en">Graphic</span></h1>
+    <p class="page-desc">自平面設計出生的視覺直覺,延伸至品牌識別、編輯設計、海報、包裝、字體與活動視覺。點選任一作品可前往 Behance 觀看完整內容。</p>
+  </div>
+</header>
+
+<!-- ===== WORKS GALLERY ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 02</div>
+        <div class="section-label-en">WORKS GALLERY</div>
+        <h2 class="section-title">作品畫廊<span class="em-en">Gallery</span></h2>
+      </div>
+      <p class="section-desc">精選十件代表作品,前往 Behance 可瀏覽完整作品集。</p>
+    </div>
+
+    <div class="gallery-filter">
+      <button class="g-filter active">全部</button>
+      <button class="g-filter">品牌識別</button>
+      <button class="g-filter">編輯設計</button>
+      <button class="g-filter">海報</button>
+      <button class="g-filter">包裝</button>
+      <button class="g-filter">字體</button>
+    </div>
+
+    <div class="works-grid">
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-feature">
+        <div class="work-img w1"></div>
+        <div class="work-overlay">
+          <span class="work-tag">BRANDING · 2025</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">品牌識別系統</div>
+              <div class="work-title-en">Brand Identity System</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-md">
+        <div class="work-img w2"></div>
+        <div class="work-overlay work-overlay-light">
+          <span class="work-tag">EDITORIAL · 2025</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">編輯設計</div>
+              <div class="work-title-en">Editorial Design</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-sm">
+        <div class="work-img w3"></div>
+        <div class="work-overlay">
+          <span class="work-tag">POSTER · 2024</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">主視覺海報</div>
+              <div class="work-title-en">Key Visual</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-md">
+        <div class="work-img w4"></div>
+        <div class="work-overlay">
+          <span class="work-tag">PACKAGING · 2024</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">包裝設計</div>
+              <div class="work-title-en">Packaging</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-md">
+        <div class="work-img w5"></div>
+        <div class="work-overlay work-overlay-light">
+          <span class="work-tag">TYPE · 2024</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">字體設計</div>
+              <div class="work-title-en">Typography</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-tall">
+        <div class="work-img w6"></div>
+        <div class="work-overlay">
+          <span class="work-tag">CAMPAIGN · 2024</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">活動視覺</div>
+              <div class="work-title-en">Campaign Visual</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-wide">
+        <div class="work-img w7"></div>
+        <div class="work-overlay">
+          <span class="work-tag">BRANDING · 2024</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">VI 視覺整合</div>
+              <div class="work-title-en">Visual Identity</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-md">
+        <div class="work-img w8"></div>
+        <div class="work-overlay">
+          <span class="work-tag">EDITORIAL · 2023</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">書籍裝幀</div>
+              <div class="work-title-en">Book Design</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-md">
+        <div class="work-img w9"></div>
+        <div class="work-overlay work-overlay-light">
+          <span class="work-tag">POSTER · 2023</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">系列海報</div>
+              <div class="work-title-en">Poster Series</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="work-card size-md">
+        <div class="work-img w10"></div>
+        <div class="work-overlay">
+          <span class="work-tag">PACKAGING · 2023</span>
+          <div class="work-meta-bottom">
+            <div>
+              <div class="work-title">茶品包裝</div>
+              <div class="work-title-en">Tea Packaging</div>
+            </div>
+            <span class="work-arrow">↗</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="categories-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 03</div>
+        <div class="section-label-en">DESIGN CATEGORIES</div>
+        <h2 class="section-title">設計分類<span class="em-en">Categories</span></h2>
+      </div>
+      <p class="section-desc">六種專業設計類型,皆可依品牌需求量身規劃。</p>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-item">
+        <div class="cat-num">01</div>
+        <h3>品牌識別</h3>
+        <span class="en">Branding</span>
+        <p>從 Logo、字型、色彩到應用規範,為品牌建立完整的視覺識別系統。</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num">02</div>
+        <h3>編輯設計</h3>
+        <span class="en">Editorial</span>
+        <p>書籍、刊物、年報、簡介手冊。以文字為主體,版型為骨架的閱讀設計。</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num">03</div>
+        <h3>海報設計</h3>
+        <span class="en">Poster</span>
+        <p>展覽、活動、電影、講座主視覺。一張紙上完成所有溝通,最考驗設計功力。</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num">04</div>
+        <h3>包裝設計</h3>
+        <span class="en">Packaging</span>
+        <p>食品、茶品、文創、禮盒。從結構到平面整合,讓產品在貨架上脫穎而出。</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num">05</div>
+        <h3>字體設計</h3>
+        <span class="en">Typography</span>
+        <p>標準字、招牌字、特殊風格字體。以筆畫的呼吸,塑造品牌的個性。</p>
+      </div>
+      <div class="cat-item">
+        <div class="cat-num">06</div>
+        <h3>活動視覺</h3>
+        <span class="en">Campaign</span>
+        <p>檔期主視覺、活動延伸物、社群素材。以一個概念延伸出完整的視覺世界。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEHANCE CTA ===== -->
+<section class="behance-cta">
+  <div class="behance-cta-content">
+    <h2>瀏覽完整<span class="em-en">Behance</span>作品集</h2>
+    <p>以上僅為精選展示,Behance 平台上有更完整的設計作品紀錄。<br>歡迎前往細看每一件作品的脈絡與細節。</p>
+    <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="btn-primary">
+      <span>前往 Behance</span><span>→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+        <span class="logo-tc">柯研所</span>
+      </a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col">
+      <h5>SHOP</h5>
+      <ul>
+        <li><a href="templates.html">模板一覽</a></li>
+        <li><a href="bundles.html">組合方案</a></li>
+        <li><a href="process.html">服務流程</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>WORKS</h5>
+      <ul>
+        <li><a href="films.html">影像作品</a></li>
+        <li><a href="graphic.html">平面作品</a></li>
+        <li><a href="about.html">關於工作室</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <ul>
+        <li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li>
+        <li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li>
+        <li><a href="contact.html">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span>
+    <span>MADE IN TAICHUNG</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+
+</body>
+</html>

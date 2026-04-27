@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>組合方案｜KLY. studio 柯研所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .bundle-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 56px 48px;
+    position: relative;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .bundle-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(26,26,26,0.06);
+  }
+  .bundle-card.featured {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .bundle-card.featured h3,
+  .bundle-card.featured .bundle-price-block .now,
+  .bundle-card.featured .bundle-items li { color: var(--paper); }
+  .bundle-card.featured .num { color: var(--accent-soft); }
+  .bundle-card.featured .bundle-tagline,
+  .bundle-card.featured .bundle-meta-info,
+  .bundle-card.featured .bundle-price-block .original { color: var(--ink-mute); }
+  .bundle-card.featured .bundle-items li { border-bottom-color: rgba(255,255,255,0.1); }
+  .bundle-card.featured .bundle-items li::before { color: var(--accent-soft); }
+
+  .bundle-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    background: var(--accent);
+    color: var(--paper);
+    padding: 6px 14px;
+    letter-spacing: 0.25em;
+  }
+  .bundle-card.featured .bundle-badge {
+    background: var(--paper);
+    color: var(--accent);
+  }
+
+  .bundle-num {
+    font-family: var(--font-mincho);
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .bundle-card h3 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 36px;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .bundle-name-en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .bundle-card.featured .bundle-name-en { color: var(--accent-soft); }
+
+  .bundle-tagline {
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .bundle-card.featured .bundle-tagline {
+    border-bottom-color: rgba(255,255,255,0.1);
+  }
+
+  .bundle-items {
+    list-style: none;
+    margin-bottom: 36px;
+    flex: 1;
+  }
+  .bundle-items li {
+    padding: 14px 0 14px 28px;
+    font-size: 14px;
+    line-height: 1.8;
+    border-bottom: 1px dashed var(--line);
+    position: relative;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+  .bundle-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-serif-en);
+  }
+
+  .bundle-meta-info {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+  }
+
+  .bundle-price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .bundle-price-block .original {
+    font-family: var(--font-serif-en);
+    font-size: 18px;
+    color: var(--ink-mute);
+    text-decoration: line-through;
+  }
+  .bundle-price-block .now {
+    font-family: var(--font-serif-en);
+    font-size: 48px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .bundle-price-block .now .currency {
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-right: 8px;
+    letter-spacing: 0.2em;
+  }
+  .bundle-card.featured .bundle-price-block .now .currency { color: var(--ink-mute); }
+  .bundle-price-block .save {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(139,46,31,0.08);
+    padding: 4px 10px;
+    letter-spacing: 0.2em;
+  }
+  .bundle-card.featured .bundle-price-block .save {
+    background: rgba(184,90,72,0.15);
+    color: var(--accent-soft);
+  }
+
+  .bundle-card .btn-action {
+    font-family: var(--font-mincho);
+    font-size: 14px;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 18px 36px;
+    text-decoration: none;
+    letter-spacing: 0.3em;
+    border: 1px solid var(--ink);
+    text-align: center;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .bundle-card .btn-action:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .bundle-card.featured .btn-action {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .bundle-card.featured .btn-action:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--paper);
+  }
+
+  /* Compare table */
+  .compare-section {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 20px 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+  .compare-table th:last-child,
+  .compare-table td:last-child { border-right: none; }
+  .compare-table th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .compare-table th .price-col {
+    font-family: var(--font-serif-en);
+    font-size: 18px;
+    color: var(--accent-soft);
+    margin-top: 6px;
+    display: block;
+  }
+  .compare-table td:first-child {
+    text-align: left;
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: var(--paper-2);
+  }
+  .compare-table .check {
+    color: var(--accent);
+    font-family: var(--font-serif-en);
+    font-size: 18px;
+  }
+  .compare-table .dash {
+    color: var(--ink-mute);
+  }
+
+  /* FAQ */
+  .faq-list { max-width: 900px; margin: 0 auto; }
+  .faq-item {
+    border-top: 1px solid var(--line);
+    padding: 32px 0;
+    cursor: pointer;
+  }
+  .faq-item:last-child { border-bottom: 1px solid var(--line); }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+  .faq-q h4 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.8;
+    letter-spacing: 0.08em;
+  }
+  .faq-toggle {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--accent);
+    transition: transform 0.4s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(90deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s, padding-top 0.5s;
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+    padding-right: 56px;
+  }
+  .faq-item.open .faq-a {
+    max-height: 400px;
+    padding-top: 24px;
+  }
+
+  @media (max-width: 1024px) {
+    .bundle-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 14px 12px; }
+  }
+  @media (max-width: 880px) {
+    .bundle-card { padding: 40px 28px; }
+    .bundle-card h3 { font-size: 28px; }
+    .compare-section { overflow-x: auto; }
+    .compare-table { min-width: 640px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+    <span class="logo-tc">柯研所</span>
+  </a>
+  <div class="nav-links">
+    <a href="templates.html">模板</a>
+    <a href="films.html">影像作品</a>
+    <a href="graphic.html">平面作品</a>
+    <a href="bundles.html">組合方案</a>
+    <a href="about.html">關於</a>
+  </div>
+  <a href="contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="index.html">首頁</a>
+  <a href="templates.html">模板一覽</a>
+  <a href="films.html">影像作品</a>
+  <a href="graphic.html">平面作品</a>
+  <a href="bundles.html">組合方案</a>
+  <a href="about.html">關於工作室</a>
+  <a href="process.html">服務流程</a>
+  <a href="contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">Bundles</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="sep">/</span>
+      <span class="current">組合方案</span>
+    </div>
+    <div class="page-num">— 05</div>
+    <div class="page-label-en">BUNDLE SETS</div>
+    <h1 class="page-title">組合方案<span class="em-en">Bundles</span></h1>
+    <p class="page-desc">單品挑選已具價值,整套購入更顯聰慧。為品牌不同階段量身設計四套方案,從開業啟動到月度經營,一次備齊所需素材。</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="bundle-grid">
+      <div class="bundle-card">
+        <div class="bundle-badge">新店首選</div>
+        <div class="bundle-num">壹</div>
+        <h3>開業啟動</h3>
+        <span class="bundle-name-en">Brand Launch Kit</span>
+        <p class="bundle-tagline">從零到一,開門營業前的素材整備。<br>適合即將開業或剛起步的中小品牌。</p>
+        <ul class="bundle-items">
+          <li>Logo 整理與品牌色系規劃</li>
+          <li>月度社群貼文集 30 張</li>
+          <li>品牌介紹短影音 1 支(15-30 秒)</li>
+          <li>含 2 次修改</li>
+          <li>10 個工作天內完成</li>
+        </ul>
+        <div class="bundle-meta-info">CODE · BL-01 · DELIVERY 10 DAYS</div>
+        <div class="bundle-price-block">
+          <span class="original">NTD 11,800</span>
+          <span class="now"><span class="currency">NTD</span>9,800</span>
+          <span class="save">省 2,000</span>
+        </div>
+        <a href="contact.html" class="btn-action">選擇此方案 →</a>
+      </div>
+
+      <div class="bundle-card featured">
+        <div class="bundle-badge">最受歡迎</div>
+        <div class="bundle-num">貳</div>
+        <h3>電商上架</h3>
+        <span class="bundle-name-en">E-commerce Pack</span>
+        <p class="bundle-tagline">一次到位的電商素材組合。<br>網站 + 影片 + 貼文,跑廣告就上手。</p>
+        <ul class="bundle-items">
+          <li>Framer Landing Page 一式</li>
+          <li>產品介紹影片 2 支(30 秒)</li>
+          <li>電商社群貼文 10 張</li>
+          <li>Google / Meta 廣告素材規格</li>
+          <li>含 2 次修改</li>
+          <li>14 個工作天內完成</li>
+        </ul>
+        <div class="bundle-meta-info" style="color: var(--ink-mute);">CODE · EC-02 · DELIVERY 14 DAYS</div>
+        <div class="bundle-price-block">
+          <span class="original">NTD 24,600</span>
+          <span class="now"><span class="currency">NTD</span>19,800</span>
+          <span class="save">省 4,800</span>
+        </div>
+        <a href="contact.html" class="btn-action">選擇此方案 →</a>
+      </div>
+
+      <div class="bundle-card">
+        <div class="bundle-badge">長期合作</div>
+        <div class="bundle-num">參</div>
+        <h3>月度經營</h3>
+        <span class="bundle-name-en">Monthly Subscription</span>
+        <p class="bundle-tagline">每月固定產出,穩定社群聲量。<br>適合長期經營品牌、需要持續更新內容者。</p>
+        <ul class="bundle-items">
+          <li>每月短影音 4 支(任選風格)</li>
+          <li>每月社群貼文 20 張</li>
+          <li>優先排程 + 急件免加價</li>
+          <li>合作三個月起,可月結</li>
+          <li>每月 1 次線上會議</li>
+        </ul>
+        <div class="bundle-meta-info">CODE · MS-03 · MONTHLY DELIVERY</div>
+        <div class="bundle-price-block">
+          <span class="original">NTD 17,200</span>
+          <span class="now"><span class="currency">NTD</span>13,800<span style="font-size: 14px; color: var(--ink-mute); margin-left: 4px; letter-spacing: 0.2em;">／月</span></span>
+          <span class="save">省 3,400</span>
+        </div>
+        <a href="contact.html" class="btn-action">選擇此方案 →</a>
+      </div>
+
+      <div class="bundle-card">
+        <div class="bundle-badge">品牌首選</div>
+        <div class="bundle-num">肆</div>
+        <h3>全式開業</h3>
+        <span class="bundle-name-en">Full Studio Set</span>
+        <p class="bundle-tagline">網站、影片、貼文、Logo 一次備齊。<br>適合資源充足、追求品牌完整度的客戶。</p>
+        <ul class="bundle-items">
+          <li>Framer 網站(任選版型)</li>
+          <li>Logo 設計與品牌色系規劃</li>
+          <li>月度貼文集 30 張</li>
+          <li>品牌短影音 3 支</li>
+          <li>含 3 次修改</li>
+          <li>21 個工作天內完成</li>
+        </ul>
+        <div class="bundle-meta-info">CODE · FS-04 · DELIVERY 21 DAYS</div>
+        <div class="bundle-price-block">
+          <span class="original">NTD 32,400</span>
+          <span class="now"><span class="currency">NTD</span>26,800</span>
+          <span class="save">省 5,600</span>
+        </div>
+        <a href="contact.html" class="btn-action">選擇此方案 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARE TABLE ===== -->
+<section class="compare-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 02</div>
+        <div class="section-label-en">COMPARE</div>
+        <h2 class="section-title">方案內容比較<span class="em-en">Compare</span></h2>
+      </div>
+      <p class="section-desc">一目瞭然各方案的內容差異,幫助您挑選最適合的組合。</p>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="text-align:left; background: var(--paper-3); color: var(--ink);">方案內容</th>
+            <th>壹 開業啟動<span class="price-col">NTD 9,800</span></th>
+            <th>貳 電商上架<span class="price-col">NTD 19,800</span></th>
+            <th>參 月度經營<span class="price-col">NTD 13,800/月</span></th>
+            <th>肆 全式開業<span class="price-col">NTD 26,800</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Logo 整理與品牌色彩</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>社群貼文模板</td>
+            <td>30 張</td>
+            <td>10 張</td>
+            <td>20 張/月</td>
+            <td>30 張</td>
+          </tr>
+          <tr>
+            <td>短影音作品</td>
+            <td>1 支</td>
+            <td>2 支</td>
+            <td>4 支/月</td>
+            <td>3 支</td>
+          </tr>
+          <tr>
+            <td>Framer 網站</td>
+            <td><span class="dash">—</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>修改次數</td>
+            <td>2 次</td>
+            <td>2 次</td>
+            <td>每件 2 次</td>
+            <td>3 次</td>
+          </tr>
+          <tr>
+            <td>急件加收</td>
+            <td>+30%</td>
+            <td>+30%</td>
+            <td><span class="check">免費</span></td>
+            <td>+20%</td>
+          </tr>
+          <tr>
+            <td>交付時間</td>
+            <td>10 天</td>
+            <td>14 天</td>
+            <td>每月</td>
+            <td>21 天</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 03</div>
+        <div class="section-label-en">FAQ</div>
+        <h2 class="section-title">關於組合方案<span class="em-en">Q & A</span></h2>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>方案內容可以調整嗎?</h4>
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-a">可以。所有方案都是建議組合,實際合作時可依您的需求微調比例(例如將短影音換成貼文、將網站換成更多素材)。差額會在最終報價單上反映。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>「月度經營」需要簽幾個月?</h4>
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-a">「月度經營」最少合作三個月,可月結付款。三個月期滿後,可選擇續約、單次合作或結束服務,我們不會綁長約。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>套餐折扣能不能跟其他優惠合併?</h4>
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-a">套餐折扣已是優惠價,原則上不再合併其他活動折扣。但若您是長期客戶或有特殊情況,我們可以視情況提供進一步禮遇,歡迎來信討論。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>付款方式有哪些?</h4>
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-a">簽約時支付 50% 訂金,驗收通過後支付 50% 尾款。支援銀行轉帳、綠界(信用卡、LINE Pay、街口支付)。公司戶可開立統一發票。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>找不到適合的方案怎麼辦?</h4>
+          <span class="faq-toggle">＋</span>
+        </div>
+        <div class="faq-a">沒問題。我們也提供完全客製的服務組合,可依您的品牌階段、預算、目標重新規劃。請透過聯絡頁面告知您的需求,我們會在 24 小時內回覆並提供建議。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+        <span class="logo-tc">柯研所</span>
+      </a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col">
+      <h5>SHOP</h5>
+      <ul>
+        <li><a href="templates.html">模板一覽</a></li>
+        <li><a href="bundles.html">組合方案</a></li>
+        <li><a href="process.html">服務流程</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>WORKS</h5>
+      <ul>
+        <li><a href="films.html">影像作品</a></li>
+        <li><a href="graphic.html">平面作品</a></li>
+        <li><a href="about.html">關於工作室</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <ul>
+        <li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li>
+        <li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li>
+        <li><a href="contact.html">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span>
+    <span>MADE IN TAICHUNG</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+</script>
+</body>
+</html>

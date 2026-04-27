@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服務流程｜KLY. studio 柯研所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Process steps */
+  .process-list {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .step-item {
+    display: grid;
+    grid-template-columns: 140px 1fr 280px;
+    gap: 60px;
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .step-item:last-child { border-bottom: 1px solid var(--line); }
+
+  .step-num {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 88px;
+    color: var(--accent);
+    line-height: 1;
+    font-weight: 500;
+  }
+  .step-num .small {
+    display: block;
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.3em;
+    margin-top: 14px;
+  }
+
+  .step-content h3 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .step-content .en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .step-content > p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .step-content ul {
+    list-style: none;
+    margin-top: 16px;
+  }
+  .step-content li {
+    padding: 10px 0 10px 22px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+    position: relative;
+  }
+  .step-content li::before {
+    content: '・';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .step-meta {
+    background: var(--paper-2);
+    padding: 28px;
+    border: 1px solid var(--line);
+  }
+  .step-meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .step-meta-row:last-child { border-bottom: none; }
+  .step-meta-row .key {
+    font-family: var(--font-mono);
+    color: var(--ink-dim);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+  }
+  .step-meta-row .val {
+    font-family: var(--font-mincho);
+    color: var(--ink-soft);
+    font-weight: 500;
+    text-align: right;
+  }
+  .step-meta-row .val.accent { color: var(--accent); }
+
+  /* Materials prep */
+  .materials-section {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .material-card {
+    background: var(--paper);
+    padding: 40px;
+    border: 1px solid var(--line);
+  }
+  .material-card .icon {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .material-card h4 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .material-card .en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .material-card ul {
+    list-style: none;
+  }
+  .material-card li {
+    padding: 8px 0 8px 24px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+    position: relative;
+  }
+  .material-card li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-serif-en);
+    font-style: italic;
+  }
+
+  /* Modify rules */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .rule-block {
+    border: 1px solid var(--line);
+    padding: 40px;
+  }
+  .rule-block.do { border-color: var(--accent); }
+  .rule-block .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    margin-bottom: 16px;
+  }
+  .rule-block.do .label { color: var(--accent); }
+  .rule-block.dont .label { color: var(--ink-dim); }
+  .rule-block h4 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .rule-block ul {
+    list-style: none;
+  }
+  .rule-block li {
+    padding: 12px 0 12px 28px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    position: relative;
+    border-bottom: 1px dashed var(--line);
+  }
+  .rule-block li:last-child { border-bottom: none; }
+  .rule-block.do li::before {
+    content: '○';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-serif-en);
+  }
+  .rule-block.dont li::before {
+    content: '×';
+    position: absolute;
+    left: 0;
+    color: var(--ink-mute);
+    font-family: var(--font-serif-en);
+  }
+
+  /* Payment / Urgent */
+  .extra-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .extra-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .extra-card.urgent::before {
+    content: '急';
+    position: absolute;
+    top: -20px; right: -20px;
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: 220px;
+    color: rgba(184,90,72,0.1);
+    line-height: 1;
+  }
+  .extra-card.payment::before {
+    content: '¥';
+    position: absolute;
+    top: -40px; right: -20px;
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 280px;
+    color: rgba(160,136,85,0.08);
+    line-height: 1;
+  }
+  .extra-card .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-soft);
+    letter-spacing: 0.3em;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .extra-card h3 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+    color: var(--paper);
+    position: relative;
+    z-index: 1;
+  }
+  .extra-card p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--ink-mute);
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .extra-card ul {
+    list-style: none;
+    position: relative;
+    z-index: 1;
+  }
+  .extra-card li {
+    padding: 12px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.08em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .extra-card li .val {
+    font-family: var(--font-serif-en);
+    color: var(--paper);
+    font-size: 16px;
+  }
+
+  @media (max-width: 1024px) {
+    .step-item { grid-template-columns: 100px 1fr; gap: 32px; }
+    .step-meta { grid-column: 1 / -1; margin-top: 20px; }
+    .step-num { font-size: 64px; }
+    .materials-grid { grid-template-columns: 1fr; }
+    .rules-grid { grid-template-columns: 1fr; }
+    .extra-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 880px) {
+    .step-item { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
+    .step-num { font-size: 48px; }
+    .step-content h3 { font-size: 22px; }
+    .extra-card { padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+    <span class="logo-tc">柯研所</span>
+  </a>
+  <div class="nav-links">
+    <a href="templates.html">模板</a>
+    <a href="films.html">影像作品</a>
+    <a href="graphic.html">平面作品</a>
+    <a href="bundles.html">組合方案</a>
+    <a href="about.html">關於</a>
+  </div>
+  <a href="contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="index.html">首頁</a>
+  <a href="templates.html">模板一覽</a>
+  <a href="films.html">影像作品</a>
+  <a href="graphic.html">平面作品</a>
+  <a href="bundles.html">組合方案</a>
+  <a href="about.html">關於工作室</a>
+  <a href="process.html">服務流程</a>
+  <a href="contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">Process</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="sep">/</span>
+      <span class="current">服務流程</span>
+    </div>
+    <div class="page-num">— 07</div>
+    <div class="page-label-en">SERVICE PROCESS</div>
+    <h1 class="page-title">服務流程<span class="em-en">Process</span></h1>
+    <p class="page-desc">從詢問到結案,七個清楚的階段。每一步都有明確的時程與責任分工,讓您知道目前在哪、下一步會發生什麼。</p>
+  </div>
+</header>
+
+<!-- ===== STEPS ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 01</div>
+        <div class="section-label-en">7-STEP WORKFLOW</div>
+        <h2 class="section-title">七步驟接案 SOP<span class="em-en">Workflow</span></h2>
+      </div>
+      <p class="section-desc">每一個案件都遵循相同的七個步驟,標準化流程確保品質與時效。</p>
+    </div>
+
+    <div class="process-list">
+      <div class="step-item">
+        <div class="step-num">01<span class="small">FIRST INQUIRY</span></div>
+        <div class="step-content">
+          <h3>初次詢問</h3>
+          <span class="en">Initial Inquiry</span>
+          <p>透過聯絡表單、Email 或 Instagram 私訊,告訴我們您的需求。</p>
+          <ul>
+            <li>說明您的品牌與產品</li>
+            <li>大致需要的素材類型(短影音 / 貼文 / 網站等)</li>
+            <li>初步預算與期望完成時間</li>
+            <li>我們會在 24 小時內回覆</li>
+          </ul>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-row"><span class="key">TIME</span><span class="val accent">24 小時內回覆</span></div>
+          <div class="step-meta-row"><span class="key">CHANNEL</span><span class="val">Email / IG / 表單</span></div>
+          <div class="step-meta-row"><span class="key">FEE</span><span class="val">免費</span></div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">02<span class="small">CONFIRMATION</span></div>
+        <div class="step-content">
+          <h3>需求確認</h3>
+          <span class="en">Scope Confirmation</span>
+          <p>透過線上會議或文字往來,確認專案的細節與範圍。</p>
+          <ul>
+            <li>確認模板選擇或客製需求</li>
+            <li>溝通品牌調性、風格參考</li>
+            <li>釐清交付規格、檔案格式、平台</li>
+            <li>提供正式報價單與專案時程</li>
+          </ul>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-row"><span class="key">TIME</span><span class="val">1—3 個工作天</span></div>
+          <div class="step-meta-row"><span class="key">OUTPUT</span><span class="val">報價單 + 時程表</span></div>
+          <div class="step-meta-row"><span class="key">FEE</span><span class="val">免費</span></div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">03<span class="small">DEPOSIT</span></div>
+        <div class="step-content">
+          <h3>簽約收訂</h3>
+          <span class="en">Contract & Deposit</span>
+          <p>簽訂服務合約,支付 50% 訂金後正式開始製作。</p>
+          <ul>
+            <li>合約以電子方式簽署</li>
+            <li>訂金 50%,可選擇銀行轉帳或綠界線上支付</li>
+            <li>公司戶可開立電子發票</li>
+            <li>訂金到帳後立即排程</li>
+          </ul>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-row"><span class="key">TIME</span><span class="val">1 個工作天</span></div>
+          <div class="step-meta-row"><span class="key">PAYMENT</span><span class="val accent">50% 訂金</span></div>
+          <div class="step-meta-row"><span class="key">PAYABLE</span><span class="val">轉帳 / 綠界</span></div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">04<span class="small">MATERIALS</span></div>
+        <div class="step-content">
+          <h3>素材提供</h3>
+          <span class="en">Material Submission</span>
+          <p>由您提供品牌素材給我們,清單會在合約簽訂後立即寄送。</p>
+          <ul>
+            <li>Logo 原始檔(AI / SVG / PNG)</li>
+            <li>產品照片或影片素材</li>
+            <li>文案內容、品牌色彩規範</li>
+            <li>透過 Google Drive 共享資料夾上傳</li>
+          </ul>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-row"><span class="key">DEADLINE</span><span class="val accent">3 個工作天內</span></div>
+          <div class="step-meta-row"><span class="key">CHANNEL</span><span class="val">Google Drive</span></div>
+          <div class="step-meta-row"><span class="key">CHECKLIST</span><span class="val">附詳細清單</span></div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">05<span class="small">PRODUCTION</span></div>
+        <div class="step-content">
+          <h3>仕立製作</h3>
+          <span class="en">Production</span>
+          <p>進入製作階段,每個案件都依模板基底進行客製化整合。</p>
+          <ul>
+            <li>套版、調色、節奏微調</li>
+            <li>過程中會分享進度截圖或預覽</li>
+            <li>有問題會即時溝通,不會閉門造車</li>
+            <li>製作期間預計 5—14 個工作天(依方案)</li>
+          </ul>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-row"><span class="key">TIME</span><span class="val accent">5—14 工作天</span></div>
+          <div class="step-meta-row"><span class="key">UPDATE</span><span class="val">每 2—3 天進度</span></div>
+          <div class="step-meta-row"><span class="key">PREVIEW</span><span class="val">含中段預覽</span></div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">06<span class="small">REVISION</span></div>
+        <div class="step-content">
+          <h3>修改驗收</h3>
+          <span class="en">Revision & Review</span>
+          <p>初稿交付後,提供 2 次免費修改機會(套餐方案視內容而定)。</p>
+          <ul>
+            <li>修改建議請整合後一次提供</li>
+            <li>每次修改 3 個工作天內完成</li>
+            <li>第 3 次起加收 NTD 800 / 次</li>
+            <li>修改範圍以原合約內容為準</li>
+          </ul>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-row"><span class="key">FREE</span><span class="val accent">2 次修改</span></div>
+          <div class="step-meta-row"><span class="key">EXTRA</span><span class="val">+800 / 次</span></div>
+          <div class="step-meta-row"><span class="key">TIME</span><span class="val">每次 3 工作天</span></div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">07<span class="small">DELIVERY</span></div>
+        <div class="step-content">
+          <h3>結案交付</h3>
+          <span class="en">Final Delivery</span>
+          <p>客戶確認驗收後,支付尾款 50%,交付完整檔案,專案結束。</p>
+          <ul>
+            <li>交付高解析度成品 + 各平台規格</li>
+            <li>透過 Google Drive 提供下載連結</li>
+            <li>檔案保留期限 30 天,逾期請另行付費取回</li>
+            <li>結案後仍可詢問使用相關問題</li>
+          </ul>
+        </div>
+        <div class="step-meta">
+          <div class="step-meta-row"><span class="key">PAYMENT</span><span class="val accent">50% 尾款</span></div>
+          <div class="step-meta-row"><span class="key">FORMAT</span><span class="val">多平台規格</span></div>
+          <div class="step-meta-row"><span class="key">STORAGE</span><span class="val">30 天保留</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MATERIALS PREP ===== -->
+<section class="materials-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 02</div>
+        <div class="section-label-en">YOUR MATERIALS</div>
+        <h2 class="section-title">合作前需準備的素材<span class="em-en">Prep List</span></h2>
+      </div>
+      <p class="section-desc">先準備好這些素材,合作流程會更加順暢,也能避免後續延誤。</p>
+    </div>
+
+    <div class="materials-grid">
+      <div class="material-card">
+        <div class="icon">A</div>
+        <h4>品牌識別素材</h4>
+        <span class="en">Brand Identity</span>
+        <ul>
+          <li>Logo 原始檔(AI、SVG、PSD 任一)</li>
+          <li>Logo 使用規範或變體版本</li>
+          <li>品牌主色 / 輔色色票(色號)</li>
+          <li>品牌字型(若有指定)</li>
+          <li>過往視覺參考(風格定錨用)</li>
+        </ul>
+      </div>
+      <div class="material-card">
+        <div class="icon">B</div>
+        <h4>產品 / 內容素材</h4>
+        <span class="en">Product Materials</span>
+        <ul>
+          <li>產品照片(高解析,JPG / PNG)</li>
+          <li>產品介紹文案、賣點</li>
+          <li>產品實拍影片(如有)</li>
+          <li>包裝、外觀展示圖</li>
+          <li>客戶見證、評價(如需)</li>
+        </ul>
+      </div>
+      <div class="material-card">
+        <div class="icon">C</div>
+        <h4>文案 / 訊息</h4>
+        <span class="en">Copy & Messaging</span>
+        <ul>
+          <li>標題、副標、CTA 行動呼籲</li>
+          <li>主要溝通訊息(限 30 字內)</li>
+          <li>聯絡資訊(電話、地址、IG)</li>
+          <li>節慶 / 檔期相關訊息</li>
+        </ul>
+      </div>
+      <div class="material-card">
+        <div class="icon">D</div>
+        <h4>參考 / 風格</h4>
+        <span class="en">References</span>
+        <ul>
+          <li>喜歡的視覺風格參考(2—5 個)</li>
+          <li>同業競品的素材(避免過於相似)</li>
+          <li>過往使用過的素材</li>
+          <li>「我不要的」風格範例</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODIFY RULES ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 03</div>
+        <div class="section-label-en">REVISION RULES</div>
+        <h2 class="section-title">修改規範<span class="em-en">Revision</span></h2>
+      </div>
+      <p class="section-desc">為了讓修改流程順利,以下是雙方共同的遊戲規則。</p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-block do">
+        <div class="label">— OK · 包含於修改範圍</div>
+        <h4>可修改的項目</h4>
+        <ul>
+          <li>文字內容、字級、字距調整</li>
+          <li>顏色微調、品牌色套用</li>
+          <li>影片節奏、轉場、配樂選擇</li>
+          <li>特定元素位置、大小調整</li>
+          <li>素材替換(同類型,如換照片)</li>
+        </ul>
+      </div>
+      <div class="rule-block dont">
+        <div class="label">— NG · 視為新案另計</div>
+        <h4>不在修改範圍</h4>
+        <ul>
+          <li>更換完全不同的模板版型</li>
+          <li>新增原合約外的素材數量</li>
+          <li>大幅變更主視覺方向</li>
+          <li>原本沒談的延伸應用(如多平台版本)</li>
+          <li>已驗收後再次修改</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== URGENT & PAYMENT ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 04</div>
+        <div class="section-label-en">EXTRA OPTIONS</div>
+        <h2 class="section-title">急件與付款<span class="em-en">Extra</span></h2>
+      </div>
+    </div>
+
+    <div class="extra-grid">
+      <div class="extra-card urgent">
+        <div class="label">— URGENT SERVICE</div>
+        <h3>急件方案</h3>
+        <p>需要在 3 個工作天內完成?我們提供急件加收方案,優先排程處理。</p>
+        <ul>
+          <li><span>3 個工作天內</span><span class="val">+30%</span></li>
+          <li><span>5 個工作天內</span><span class="val">+15%</span></li>
+          <li><span>「月度經營」客戶</span><span class="val">免加價</span></li>
+        </ul>
+      </div>
+      <div class="extra-card payment">
+        <div class="label">— PAYMENT TERMS</div>
+        <h3>付款方式</h3>
+        <p>支援多種付款方式,公司戶可開立電子發票。</p>
+        <ul>
+          <li><span>銀行轉帳(優先)</span><span class="val">免手續費</span></li>
+          <li><span>綠界(信用卡 / LINE Pay)</span><span class="val">+2%</span></li>
+          <li><span>公司戶開立發票</span><span class="val">+5%</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section style="background: var(--paper-2); border-top: 1px solid var(--line-soft); text-align: center; padding: 120px 24px;">
+  <div class="container">
+    <div class="section-num">— 05</div>
+    <div class="section-label-en">READY TO START</div>
+    <h2 class="section-title" style="margin-bottom: 32px;">準備好開始合作了嗎?<span class="em-en">Get started.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-soft); line-height: 2.2; letter-spacing: 0.1em;">填寫聯絡表單告訴我們您的需求,<br>24 小時內我們會回覆並進入下一步流程。</p>
+    <div style="display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;">
+      <a href="contact.html" class="btn-primary"><span>聯絡我們</span><span>→</span></a>
+      <a href="templates.html" class="btn-link">先看模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+        <span class="logo-tc">柯研所</span>
+      </a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5>
+      <ul>
+        <li><a href="templates.html">模板一覽</a></li>
+        <li><a href="bundles.html">組合方案</a></li>
+        <li><a href="process.html">服務流程</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>WORKS</h5>
+      <ul>
+        <li><a href="films.html">影像作品</a></li>
+        <li><a href="graphic.html">平面作品</a></li>
+        <li><a href="about.html">關於工作室</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>CONTACT</h5>
+      <ul>
+        <li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li>
+        <li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li>
+        <li><a href="contact.html">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span>
+    <span>MADE IN TAICHUNG</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

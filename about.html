@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>關於工作室｜KLY. studio 柯研所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Naming story */
+  .naming-section {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 120px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .naming-section::before {
+    content: '柯';
+    position: absolute;
+    top: 50%; right: -60px;
+    transform: translateY(-50%);
+    font-family: var(--font-mincho);
+    font-size: 480px;
+    font-weight: 600;
+    color: rgba(139,46,31,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .naming-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .naming-visual {
+    aspect-ratio: 1/1;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+  }
+  .naming-visual::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgba(244,241,234,0.15);
+  }
+  .naming-letters {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 48px;
+    align-items: baseline;
+  }
+  .naming-letter {
+    text-align: center;
+  }
+  .naming-letter .big {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 88px;
+    color: var(--accent-soft);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .naming-letter .meaning {
+    font-family: var(--font-mincho);
+    font-size: 13px;
+    color: var(--paper);
+    letter-spacing: 0.25em;
+  }
+  .naming-tc-block {
+    text-align: center;
+    color: var(--paper);
+    border-top: 1px solid rgba(244,241,234,0.2);
+    padding-top: 32px;
+    width: 100%;
+  }
+  .naming-tc-block .name {
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: 48px;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+  .naming-tc-block .meaning {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(244,241,234,0.6);
+    letter-spacing: 0.15em;
+  }
+  .naming-text h2 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    margin-bottom: 32px;
+  }
+  .naming-text h2 .em-en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+    font-size: 0.7em;
+  }
+  .naming-text p {
+    font-size: 15px;
+    line-height: 2.4;
+    color: var(--ink-soft);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+
+  /* Philosophy 三字精神 */
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+  .philosophy-card {
+    padding: 64px 48px;
+    border-right: 1px solid var(--line);
+    text-align: center;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .philosophy-card:last-child { border-right: none; }
+  .philosophy-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s ease;
+  }
+  .philosophy-card:hover::before { transform: scaleX(1); }
+  .philosophy-kanji {
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: 120px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 24px;
+    letter-spacing: 0.1em;
+  }
+  .philosophy-en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-dim);
+    margin-bottom: 36px;
+    letter-spacing: 0.2em;
+  }
+  .philosophy-card h3 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+  }
+  .philosophy-card p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* Founder */
+  .founder-section { background: var(--ink); color: var(--paper); padding: 120px 56px; }
+  .founder-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .founder-portrait {
+    aspect-ratio: 4/5;
+    background: linear-gradient(180deg, #4a3530 0%, #1a1a1a 60%, #8b2e1f 100%);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .founder-portrait::before {
+    content: '柯奕伶';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: 160px;
+    color: rgba(244,241,234,0.06);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .founder-portrait-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .founder-portrait-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(244,241,234,0.7);
+    letter-spacing: 0.3em;
+  }
+  .founder-portrait-name {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+  }
+  .founder-portrait-name .tc {
+    font-size: 36px;
+    letter-spacing: 0.2em;
+    color: var(--paper);
+    line-height: 1.3;
+  }
+  .founder-portrait-name .en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 14px;
+    color: rgba(244,241,234,0.7);
+    margin-top: 6px;
+    letter-spacing: 0.2em;
+  }
+
+  .founder-text .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-soft);
+    letter-spacing: 0.35em;
+    margin-bottom: 24px;
+  }
+  .founder-text h2 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: clamp(32px, 4.2vw, 52px);
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    margin-bottom: 36px;
+    color: var(--paper);
+  }
+  .founder-text p {
+    font-size: 15px;
+    line-height: 2.4;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .founder-quote {
+    border-left: 2px solid var(--accent-soft);
+    padding-left: 24px;
+    margin: 36px 0;
+    font-family: var(--font-mincho);
+    font-size: 18px;
+    color: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+
+  /* Timeline */
+  .timeline-section { background: var(--paper); }
+  .timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 100px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
+    padding-bottom: 60px;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 96px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    z-index: 1;
+  }
+  .timeline-year {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 24px;
+    color: var(--accent);
+    line-height: 1;
+    padding-top: 4px;
+    text-align: right;
+  }
+  .timeline-content {
+    padding-left: 28px;
+  }
+  .timeline-content h4 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .timeline-content .en {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .timeline-content p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* Promise */
+  .promise-section {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .promise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  .promise-card {
+    background: var(--paper);
+    padding: 48px 40px;
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .promise-num {
+    font-family: var(--font-serif-en);
+    font-style: italic;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .promise-card h4 {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .promise-card p {
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--ink-dim);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 1024px) {
+    .naming-grid, .founder-grid { grid-template-columns: 1fr; gap: 60px; }
+    .naming-visual { max-width: 460px; margin: 0 auto; width: 100%; }
+    .founder-portrait { max-width: 460px; margin: 0 auto; width: 100%; }
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .philosophy-card { border-right: none; border-bottom: 1px solid var(--line); }
+    .philosophy-card:last-child { border-bottom: none; }
+    .promise-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 880px) {
+    .naming-section, .founder-section { padding: 80px 24px; }
+    .naming-section::before { font-size: 280px; right: -40px; }
+    .timeline::before { left: 60px; }
+    .timeline-item { grid-template-columns: 60px 1fr; gap: 24px; }
+    .timeline-item::before { left: 56px; }
+    .timeline-year { font-size: 18px; }
+    .timeline-content { padding-left: 16px; }
+    .naming-letters { gap: 16px; }
+    .naming-letter .big { font-size: 56px; }
+    .naming-tc-block .name { font-size: 36px; }
+    .philosophy-kanji { font-size: 88px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">
+    <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+    <span class="logo-tc">柯研所</span>
+  </a>
+  <div class="nav-links">
+    <a href="templates.html">模板</a>
+    <a href="films.html">影像作品</a>
+    <a href="graphic.html">平面作品</a>
+    <a href="bundles.html">組合方案</a>
+    <a href="about.html">關於</a>
+  </div>
+  <a href="contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="index.html">首頁</a>
+  <a href="templates.html">模板一覽</a>
+  <a href="films.html">影像作品</a>
+  <a href="graphic.html">平面作品</a>
+  <a href="bundles.html">組合方案</a>
+  <a href="about.html">關於工作室</a>
+  <a href="process.html">服務流程</a>
+  <a href="contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">About</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="index.html">首頁</a>
+      <span class="sep">/</span>
+      <span class="current">關於工作室</span>
+    </div>
+    <div class="page-num">— 06</div>
+    <div class="page-label-en">ABOUT THE STUDIO</div>
+    <h1 class="page-title">關於 KLY.<span class="em-en">Studio</span></h1>
+    <p class="page-desc">由平面設計出生、影像剪輯為業的單人工作室。<br>位於台中,以模板化思維重新定義廣告產製,讓中小品牌也能擁有真正講究的素材。</p>
+  </div>
+</header>
+
+<!-- ===== NAMING ===== -->
+<section class="naming-section">
+  <div class="naming-grid">
+    <div class="naming-visual">
+      <div class="naming-letters">
+        <div class="naming-letter">
+          <div class="big">K</div>
+          <div class="meaning">柯</div>
+        </div>
+        <div class="naming-letter">
+          <div class="big">L</div>
+          <div class="meaning">研</div>
+        </div>
+        <div class="naming-letter">
+          <div class="big">Y</div>
+          <div class="meaning">所</div>
+        </div>
+      </div>
+      <div class="naming-tc-block">
+        <div class="name">柯研所</div>
+        <div class="meaning">A studio for visual research</div>
+      </div>
+    </div>
+    <div class="naming-text">
+      <div class="page-num">— 01</div>
+      <div class="page-label-en">NAMING STORY</div>
+      <h2>命名故事<span class="em-en">Naming.</span></h2>
+      <p>「KLY」取自創辦人柯奕伶英文名首字。三個字母並列,既是作者署名,也是品牌的識別。</p>
+      <p>「柯研所」中文命名,呼應日本職人文化中「研究所」的精神——將一件事細細鑽研、慢慢精煉。在這裡,廣告不只是被產出,而是被反覆思索與打磨。</p>
+      <p>這不是一間追求大量生產的工廠,而是以個人之力專注於品質的小型研究所。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHILOSOPHY ===== -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 02</div>
+        <div class="section-label-en">DESIGN PHILOSOPHY</div>
+        <h2 class="section-title">三字之道<span class="em-en">Philosophy</span></h2>
+      </div>
+      <p class="section-desc">工作室的三個核心信念,貫穿每一次製作。</p>
+    </div>
+
+    <div class="philosophy-grid">
+      <div class="philosophy-card">
+        <div class="philosophy-kanji">簡</div>
+        <div class="philosophy-en">Simplicity</div>
+        <h3>削減即美</h3>
+        <p>真正的高級感來自於減法,而非堆疊。我們相信留白與克制,比花俏的特效更能讓品牌被記住。</p>
+      </div>
+      <div class="philosophy-card">
+        <div class="philosophy-kanji">寧</div>
+        <div class="philosophy-en">Meticulousness</div>
+        <h3>慢工出細活</h3>
+        <p>模板雖快,細節仍要慢。即使五日交付,每一個轉場、每一個間距,都經過反覆推敲。</p>
+      </div>
+      <div class="philosophy-card">
+        <div class="philosophy-kanji">續</div>
+        <div class="philosophy-en">Continuity</div>
+        <h3>持續才有意義</h3>
+        <p>單次的爆款不如月月有產出。模板化讓品牌經營得以延續,讓溝通成為一種習慣。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOUNDER ===== -->
+<section class="founder-section">
+  <div class="founder-grid">
+    <div class="founder-portrait">
+      <div class="founder-portrait-overlay">
+        <span class="founder-portrait-tag">FOUNDER · TAICHUNG</span>
+        <div class="founder-portrait-name">
+          <div class="tc">柯奕伶</div>
+          <div class="en">Ke Yi-Ling</div>
+        </div>
+      </div>
+    </div>
+    <div class="founder-text">
+      <div class="label">— ABOUT THE FOUNDER</div>
+      <h2>關於創辦人<br>柯奕伶</h2>
+      <p>畢業於平面設計,以視覺直覺進入這個行業。在累積了數年的紙本與螢幕設計後,於 2024 年正式轉入剪輯拍攝領域,目前正職資歷一年半。</p>
+      <p>現為 KLY. studio 主理人,同時持續經營 YouTube 頻道、為品牌客戶提供影像服務。在剪輯與設計之間,逐漸找到一種屬於自己的工作方法——以平面思維打底,用影像節奏延伸。</p>
+      <div class="founder-quote">
+        「我相信一個人,也能做出一群人才能做的事。<br>關鍵在於設計好流程,把對的能量花在對的事情上。」
+      </div>
+      <div style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 40px;">
+        <a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank" rel="noopener" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">YouTube 頻道 <span class="arrow">→</span></a>
+        <a href="https://www.behance.net/17ede82d" target="_blank" rel="noopener" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">Behance 作品集 <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 04</div>
+        <div class="section-label-en">JOURNEY</div>
+        <h2 class="section-title">工作室時間軸<span class="em-en">Journey</span></h2>
+      </div>
+      <p class="section-desc">從學業到創業,一路走來的軌跡。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-content">
+          <h4>平面設計起點</h4>
+          <span class="en">Beginning of Graphic Design</span>
+          <p>進入平面設計領域,以海報、編輯設計、品牌識別為主軸,累積對於版面與字體的敏感度。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+          <h4>探索影像剪輯</h4>
+          <span class="en">Exploring Motion</span>
+          <p>受個人興趣驅使,開始接觸影像剪輯與動態設計,將平面思維延伸至時間軸上。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-content">
+          <h4>轉職影像正職</h4>
+          <span class="en">Full-time Editor</span>
+          <p>正式投入影像剪輯產業,以正職身份累積專業經驗,經手品牌、廣告、自媒體等多元案件。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-content">
+          <h4>KLY. studio 創立</h4>
+          <span class="en">Studio Founded</span>
+          <p>創立 KLY. studio 柯研所,以模板化思維重新規劃廣告服務流程,專注服務台灣中小品牌。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROMISE ===== -->
+<section class="promise-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 05</div>
+        <div class="section-label-en">OUR PROMISE</div>
+        <h2 class="section-title">給客戶的承諾<span class="em-en">Promise</span></h2>
+      </div>
+      <p class="section-desc">這不是漂亮的話術,而是我們對自己工作的基本要求。</p>
+    </div>
+
+    <div class="promise-grid">
+      <div class="promise-card">
+        <div class="promise-num">01</div>
+        <div>
+          <h4>透明的價格</h4>
+          <p>所有模板與套餐皆有公開定價,不會因為您是新客或熟客而有不同。額外加價項目皆事前告知。</p>
+        </div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-num">02</div>
+        <div>
+          <h4>準時的交付</h4>
+          <p>承諾的工作天數,我們會準時交件。若因我方延誤,將酌情提供補償方案,絕不消失或拖延。</p>
+        </div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-num">03</div>
+        <div>
+          <h4>誠實的建議</h4>
+          <p>若您的需求不適合我們的服務,我們會誠實告知,而非為了成交而硬接。我們在意的是長期合作,不是一次成交。</p>
+        </div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-num">04</div>
+        <div>
+          <h4>細節的講究</h4>
+          <p>無論預算多寡,每一件作品都會以同樣標準對待。我們不會因為案件規模小,就降低品質要求。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+        <span class="logo-tc">柯研所</span>
+      </a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5>
+      <ul>
+        <li><a href="templates.html">模板一覽</a></li>
+        <li><a href="bundles.html">組合方案</a></li>
+        <li><a href="process.html">服務流程</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>WORKS</h5>
+      <ul>
+        <li><a href="films.html">影像作品</a></li>
+        <li><a href="graphic.html">平面作品</a></li>
+        <li><a href="about.html">關於工作室</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>CONTACT</h5>
+      <ul>
+        <li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li>
+        <li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li>
+        <li><a href="contact.html">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span>
+    <span>MADE IN TAICHUNG</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
