@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-02 產品開箱模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* ============ 試用頁專屬樣式 ============ */
+
+/* 全頁防選取與防拖曳 */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.no-drag {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+/* ============ 主要佈局 ============ */
+.tryout-section {
+  padding: 140px 56px 100px;
+  min-height: 100vh;
+}
+
+.tryout-grid {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* ============ 左側：編輯面板 ============ */
+.editor-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 48px 40px;
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+}
+
+.editor-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.editor-panel::-webkit-scrollbar-track {
+  background: var(--paper-2);
+}
+.editor-panel::-webkit-scrollbar-thumb {
+  background: var(--ink-mute);
+}
+
+.editor-header {
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.editor-header .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  margin-bottom: 12px;
+}
+.editor-header h2 {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.editor-header .en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-dim);
+  letter-spacing: 0.18em;
+}
+
+.editor-tip {
+  background: var(--paper-2);
+  padding: 16px 18px;
+  border-left: 2px solid var(--accent);
+  margin-bottom: 32px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--ink-dim);
+  letter-spacing: 0.08em;
+}
+
+.field-group {
+  margin-bottom: 28px;
+}
+.field-group .field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mincho);
+  font-size: 13px;
+  color: var(--ink-soft);
+  letter-spacing: 0.18em;
+  margin-bottom: 10px;
+}
+.field-group .field-label .count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: 0.15em;
+}
+.field-group .field-label .count.warn { color: var(--accent); }
+
+.field-input {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  transition: border-color 0.3s, background 0.3s;
+}
+.field-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--paper);
+}
+
+.field-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+  line-height: 1.7;
+}
+
+.editor-actions {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.action-btn {
+  font-family: var(--font-mincho);
+  font-size: 13px;
+  padding: 16px 24px;
+  letter-spacing: 0.25em;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--ink);
+}
+.action-btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.action-btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.action-btn.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.action-btn.ghost:hover {
+  background: var(--paper-2);
+}
+
+/* ============ 右側：模板預覽區 ============ */
+.preview-panel {
+  position: relative;
+}
+
+.preview-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.preview-meta-left .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.3em;
+  margin-bottom: 8px;
+}
+.preview-meta-left h3 {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.preview-meta-left .en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+}
+.preview-meta-right {
+  text-align: right;
+}
+.preview-meta-right .price {
+  font-family: var(--font-serif-en);
+  font-size: 32px;
+  color: var(--ink);
+  line-height: 1;
+}
+.preview-meta-right .price .currency {
+  font-size: 12px;
+  color: var(--ink-dim);
+  letter-spacing: 0.2em;
+  margin-right: 6px;
+}
+.preview-meta-right .price-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: 0.2em;
+  margin-top: 6px;
+}
+
+/* 預覽容器：保持手機直式比例 9:16 */
+.preview-stage {
+  position: relative;
+  background: #0a0a0a;
+  padding: 48px;
+  border: 1px solid var(--line);
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.preview-stage::before {
+  content: 'PROTECTED PREVIEW · LOW RESOLUTION';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(244, 241, 234, 0.4);
+  letter-spacing: 0.4em;
+  z-index: 5;
+}
+
+.preview-stage::after {
+  content: 'KLY. STUDIO · 柯研所';
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 10px;
+  color: rgba(244, 241, 234, 0.3);
+  letter-spacing: 0.3em;
+  z-index: 5;
+}
+
+/* ============ 手機框架 - 包含模板畫面 ============ */
+.phone-frame {
+  width: 280px;
+  aspect-ratio: 9/16;
+  position: relative;
+  background: #000;
+  border-radius: 24px;
+  padding: 8px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  flex-shrink: 0;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background: #1a1a1a;
+}
+
+.phone-frame .phone-label {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: rgba(244, 241, 234, 0.5);
+  letter-spacing: 0.3em;
+}
+
+/* ============ 模板場景 ============ */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 22px;
+  /* 預覽縮圖等級的模糊處理 */
+  filter: blur(1.2px);
+}
+
+/* 場景一：開頭 hook */
+.scene-1 {
+  background: linear-gradient(135deg, #2d2a26 0%, #1a1a1a 100%);
+  color: #fff;
+}
+.scene-1::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(139,46,31,0.35) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(184,90,72,0.2) 0%, transparent 50%);
+  animation: float 12s ease-in-out infinite;
+}
+
+.scene-1-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.7);
+  position: relative;
+  z-index: 2;
+}
+.scene-1-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.scene-1-headline {
+  font-family: var(--font-mincho);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  word-break: break-word;
+  max-width: 200px;
+}
+.scene-1-sub {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.2em;
+}
+.scene-1-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 2;
+}
+.scene-1-num {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(255,255,255,0.5);
+}
+.scene-1-mark {
+  width: 24px; height: 24px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 9px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* 場景二：產品名稱大字 */
+.scene-2 {
+  background: linear-gradient(160deg, #4a3530 0%, #8b2e1f 60%, #c25a3d 100%);
+  color: #fff;
+}
+.scene-2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0, transparent 14px, rgba(255,255,255,0.03) 14px, rgba(255,255,255,0.03) 16px);
+}
+.scene-2-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.7);
+  position: relative;
+  z-index: 2;
+}
+.scene-2-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.scene-2-brand {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.3em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.scene-2-product {
+  font-family: var(--font-mincho);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  word-break: break-word;
+  margin-bottom: 16px;
+}
+.scene-2-desc {
+  font-family: var(--font-serif-tc);
+  font-size: 11px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.05em;
+  word-break: break-word;
+}
+.scene-2-bottom {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.25em;
+}
+
+/* 場景三：CTA 行動呼籲 */
+.scene-3 {
+  background: var(--paper);
+  color: var(--ink);
+}
+.scene-3-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--ink-dim);
+}
+.scene-3-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.scene-3-en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.25em;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.scene-3-cta {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  margin-bottom: 24px;
+  word-break: break-word;
+  max-width: 200px;
+}
+.scene-3-price-block {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 24px;
+  margin-bottom: 20px;
+}
+.scene-3-price-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--ink-dim);
+  letter-spacing: 0.3em;
+  margin-bottom: 4px;
+}
+.scene-3-price {
+  font-family: var(--font-serif-en);
+  font-size: 24px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.scene-3-bottom {
+  text-align: center;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.2em;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 20px); }
+}
+
+/* ============ 全版滿版浮水印 ============ */
+.watermark-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.watermark-overlay::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background-image:
+    repeating-linear-gradient(
+      -30deg,
+      transparent 0,
+      transparent 80px,
+      rgba(244, 241, 234, 0.08) 80px,
+      rgba(244, 241, 234, 0.08) 82px
+    );
+  pointer-events: none;
+}
+
+.watermark-text-grid {
+  position: absolute;
+  inset: -20%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-auto-rows: 100px;
+  gap: 0;
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+
+.watermark-text-grid span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(244, 241, 234, 0.18);
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.watermark-text-grid span:nth-child(2n) {
+  font-family: var(--font-mincho);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* ============ 模板資訊區 ============ */
+.template-info-section {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.info-cell {
+  padding: 32px 24px;
+  border-right: 1px solid var(--line);
+}
+.info-cell:last-child { border-right: none; }
+.info-cell .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-dim);
+  letter-spacing: 0.3em;
+  margin-bottom: 12px;
+}
+.info-cell .value {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.info-cell .value-en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--ink-dim);
+  letter-spacing: 0.15em;
+}
+
+/* ============ 模板說明 ============ */
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.spec-block h4 {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.spec-block .en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  margin-bottom: 24px;
+  display: block;
+}
+.spec-list {
+  list-style: none;
+}
+.spec-list li {
+  padding: 14px 0 14px 24px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  border-bottom: 1px dashed var(--line);
+  position: relative;
+}
+.spec-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-serif-en);
+}
+
+/* ============ 防偵測警告 ============ */
+.devtools-warning {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.97);
+  color: var(--paper);
+  z-index: 9999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+.devtools-warning.show { display: flex; }
+.devtools-warning h2 {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 36px;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+  color: var(--accent-soft);
+}
+.devtools-warning p {
+  font-family: var(--font-mincho);
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.15em;
+  color: var(--ink-mute);
+  max-width: 400px;
+}
+
+/* ============ 響應式 ============ */
+@media (max-width: 1100px) {
+  .tryout-grid { grid-template-columns: 1fr; gap: 40px; }
+  .editor-panel { position: static; max-height: none; }
+  .info-grid { grid-template-columns: 1fr 1fr; }
+  .info-cell:nth-child(2) { border-right: none; }
+  .info-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .info-cell:nth-child(3) { border-right: 1px solid var(--line); }
+  .spec-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 880px) {
+  .tryout-section { padding: 110px 24px 60px; }
+  .editor-panel { padding: 32px 24px; }
+  .preview-stage { padding: 28px 16px; gap: 20px; }
+  .phone-frame { width: 220px; }
+  .info-grid { grid-template-columns: 1fr; }
+  .info-cell { border-right: none !important; }
+  .info-cell:not(:first-child) { border-top: 1px solid var(--line); }
+}
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo">
+    <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+    <span class="logo-tc">柯研所</span>
+  </a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a>
+    <a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a>
+    <a href="../bundles.html">組合方案</a>
+    <a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a>
+  <a href="../templates.html">模板一覽</a>
+  <a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a>
+  <a href="../bundles.html">組合方案</a>
+  <a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a>
+  <a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">V—02</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a>
+      <span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a>
+      <span class="sep">/</span>
+      <span class="current">V-02 產品開箱</span>
+    </div>
+    <div class="page-num">V — 02</div>
+    <div class="page-label-en">SHORT VIDEO · UNBOX HYPE</div>
+    <h1 class="page-title">產品開箱<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">輸入您的品牌與產品文字,即時預覽套版後的模板效果。<br>所有預覽以低解析度與浮水印方式呈現,完整版需透過正式合作取得。</p>
+  </div>
+</header>
+
+<!-- ===== TRYOUT MAIN ===== -->
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <!-- ============ 左側:編輯面板 ============ -->
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+
+      <div class="editor-tip">
+        ※ 試用版僅開放文字編輯,實際成品將為高解析度影片(無浮水印),包含動態轉場、配樂、調色等完整效果。
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          開頭 Hook 標語
+          <span class="count" id="count-hook">0 / 12</span>
+        </label>
+        <input type="text" class="field-input" id="hook" maxlength="12" value="開箱了" placeholder="抓住目光的一句話">
+        <div class="field-hint">建議 4—12 字,簡短有力,出現在影片前 3 秒。</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          英文副標
+          <span class="count" id="count-sub">0 / 20</span>
+        </label>
+        <input type="text" class="field-input" id="sub" maxlength="20" value="Unboxing Series" placeholder="例: Unboxing Series">
+        <div class="field-hint">英文短句,與 hook 搭配出現,增加質感。</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          品牌名稱
+          <span class="count" id="count-brand">0 / 16</span>
+        </label>
+        <input type="text" class="field-input" id="brand" maxlength="16" value="KLY STUDIO" placeholder="您的品牌英文名">
+        <div class="field-hint">建議使用英文,中文亦可,將出現在第二場景。</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          產品名稱
+          <span class="count" id="count-product">0 / 8</span>
+        </label>
+        <input type="text" class="field-input" id="product" maxlength="8" value="精選禮盒" placeholder="產品中文名稱">
+        <div class="field-hint">建議 2—6 字,作為視覺主視覺,字越少越有力。</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          產品描述
+          <span class="count" id="count-desc">0 / 28</span>
+        </label>
+        <input type="text" class="field-input" id="desc" maxlength="28" value="嚴選食材,職人手作,值得珍藏" placeholder="一句話講完賣點">
+        <div class="field-hint">用一句話描述產品特色,28 字內。</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          CTA 行動呼籲
+          <span class="count" id="count-cta">0 / 10</span>
+        </label>
+        <input type="text" class="field-input" id="cta" maxlength="10" value="現在訂購" placeholder="例: 立即訂購">
+        <div class="field-hint">引導觀者下一步行動,常見:立即購買、現在訂購、官網選購。</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          價格(可留空)
+          <span class="count" id="count-price">0 / 12</span>
+        </label>
+        <input type="text" class="field-input" id="price" maxlength="12" value="NT$ 1,280" placeholder="例: NT$ 1,280">
+        <div class="field-hint">若不顯示價格,可留空。</div>
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=V-02" class="action-btn primary">
+          <span>購買此模板</span><span>→</span>
+        </a>
+        <button class="action-btn ghost" id="reset-btn">
+          <span>重設為預設文字</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ 右側:預覽區 ============ -->
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">V—02 · LIVE PREVIEW</div>
+          <h3>產品開箱</h3>
+          <div class="en">Unbox Hype Reels</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>3,200</div>
+          <div class="price-note">SINGLE TEMPLATE · 30 SEC</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage" oncontextmenu="return false">
+
+        <!-- 場景 1: Hook -->
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 01 · HOOK</div>
+          <div class="phone-screen">
+            <div class="scene scene-1">
+              <div class="scene-1-tag">V-02 · UNBOX</div>
+              <div class="scene-1-body">
+                <div class="scene-1-headline" id="p-hook">開箱了</div>
+                <div class="scene-1-sub" id="p-sub">Unboxing Series</div>
+              </div>
+              <div class="scene-1-bottom">
+                <span class="scene-1-num">No.001</span>
+                <span class="scene-1-mark">01</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 場景 2: 產品 -->
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 02 · PRODUCT</div>
+          <div class="phone-screen">
+            <div class="scene scene-2">
+              <div class="scene-2-tag">PRODUCT REVEAL · 30 SEC</div>
+              <div class="scene-2-body">
+                <div class="scene-2-brand" id="p-brand">KLY STUDIO</div>
+                <div class="scene-2-product" id="p-product">精選禮盒</div>
+                <div class="scene-2-desc" id="p-desc">嚴選食材,職人手作,值得珍藏</div>
+              </div>
+              <div class="scene-2-bottom">
+                <span>NEW ARRIVAL</span>
+                <span>2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 場景 3: CTA -->
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 03 · CTA</div>
+          <div class="phone-screen">
+            <div class="scene scene-3">
+              <div class="scene-3-tag">CTA · CALL TO ACTION</div>
+              <div class="scene-3-body">
+                <div class="scene-3-en">SHOP NOW</div>
+                <div class="scene-3-cta" id="p-cta">現在訂購</div>
+                <div class="scene-3-price-block" id="p-price-block">
+                  <div class="scene-3-price-label">PRICE</div>
+                  <div class="scene-3-price" id="p-price">NT$ 1,280</div>
+                </div>
+              </div>
+              <div class="scene-3-bottom">— Tap the link in bio —</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 滿版浮水印 -->
+        <div class="watermark-overlay">
+          <div class="watermark-text-grid" id="wm-grid"></div>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">
+        ※ 上方為低解析度試用預覽,實際成品為 1080×1920 高畫質 MP4,無浮水印,含動態轉場與配樂。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INFO ===== -->
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left">
+        <div class="section-num">— 02</div>
+        <div class="section-label-en">TEMPLATE SPECS</div>
+        <h2 class="section-title">模板規格<span class="em-en">Specs</span></h2>
+      </div>
+      <p class="section-desc">所有交付規格皆符合主流社群平台需求。</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="label">FORMAT</div>
+        <div class="value">直式 9:16</div>
+        <div class="value-en">1080 × 1920 px</div>
+      </div>
+      <div class="info-cell">
+        <div class="label">DURATION</div>
+        <div class="value">30 秒</div>
+        <div class="value-en">3 場景銜接</div>
+      </div>
+      <div class="info-cell">
+        <div class="label">DELIVERY</div>
+        <div class="value">5 工作天</div>
+        <div class="value-en">Within 5 days</div>
+      </div>
+      <div class="info-cell">
+        <div class="label">FILE</div>
+        <div class="value">MP4 H.264</div>
+        <div class="value-en">含 Vertical 版本</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPECS DETAIL ===== -->
+<section>
+  <div class="container">
+    <div class="spec-grid">
+      <div class="spec-block">
+        <h4>模板包含內容</h4>
+        <span class="en">What's Included</span>
+        <ul class="spec-list">
+          <li>30 秒完整影片(MP4 H.264, 1080×1920)</li>
+          <li>三場景結構:Hook → 產品 → CTA</li>
+          <li>動態轉場與運鏡(預設組合)</li>
+          <li>免費商用配樂選擇 3 首</li>
+          <li>調色已完成(電影級)</li>
+          <li>客戶提供素材後 5 工作天交付</li>
+          <li>2 次免費修改</li>
+        </ul>
+      </div>
+      <div class="spec-block">
+        <h4>適合的品牌類型</h4>
+        <span class="en">Best For</span>
+        <ul class="spec-list">
+          <li>電商品牌新品上架</li>
+          <li>食品、飲料、保健品開箱</li>
+          <li>3C 配件與美妝產品</li>
+          <li>禮盒、訂閱盒、季節限定</li>
+          <li>IG Reels / TikTok / YouTube Shorts</li>
+          <li>Meta / Google 廣告投放素材</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">
+      點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。<br>
+      訂金到帳後,5 個工作天內交付完整成品。
+    </p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=V-02" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);">
+        <span>訂購此模板</span><span>→</span>
+      </a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo">
+        <span class="logo-en">KLY<span class="dot">.</span> studio</span>
+        <span class="logo-tc">柯研所</span>
+      </a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5>
+      <ul>
+        <li><a href="../templates.html">模板一覽</a></li>
+        <li><a href="../bundles.html">組合方案</a></li>
+        <li><a href="../process.html">服務流程</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>WORKS</h5>
+      <ul>
+        <li><a href="../films.html">影像作品</a></li>
+        <li><a href="../graphic.html">平面作品</a></li>
+        <li><a href="../about.html">關於工作室</a></li>
+      </ul>
+    </div>
+    <div class="footer-col"><h5>CONTACT</h5>
+      <ul>
+        <li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li>
+        <li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li>
+        <li><a href="../contact.html">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span>
+    <span>MADE IN TAICHUNG</span>
+  </div>
+</footer>
+
+<!-- DevTools 警告 -->
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script>
+// ============================================================
+// 即時編輯邏輯
+// ============================================================
+const fields = [
+  { id: 'hook', preview: 'p-hook', count: 'count-hook', max: 12 },
+  { id: 'sub', preview: 'p-sub', count: 'count-sub', max: 20 },
+  { id: 'brand', preview: 'p-brand', count: 'count-brand', max: 16 },
+  { id: 'product', preview: 'p-product', count: 'count-product', max: 8 },
+  { id: 'desc', preview: 'p-desc', count: 'count-desc', max: 28 },
+  { id: 'cta', preview: 'p-cta', count: 'count-cta', max: 10 },
+  { id: 'price', preview: 'p-price', count: 'count-price', max: 12 },
+];
+
+const defaults = {
+  hook: '開箱了',
+  sub: 'Unboxing Series',
+  brand: 'KLY STUDIO',
+  product: '精選禮盒',
+  desc: '嚴選食材,職人手作,值得珍藏',
+  cta: '現在訂購',
+  price: 'NT$ 1,280'
+};
+
+// 簡單 HTML escape 防 XSS
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function updatePreview(field) {
+  const input = document.getElementById(field.id);
+  const preview = document.getElementById(field.preview);
+  const counter = document.getElementById(field.count);
+  if (!input || !preview) return;
+
+  const val = input.value || ' ';
+  preview.textContent = val;
+
+  if (counter) {
+    const len = input.value.length;
+    counter.textContent = `${len} / ${field.max}`;
+    counter.classList.toggle('warn', len >= field.max - 2);
+  }
+
+  // 價格欄位特殊處理:留空時隱藏整個區塊
+  if (field.id === 'price') {
+    const block = document.getElementById('p-price-block');
+    if (block) block.style.display = input.value.trim() ? 'block' : 'none';
+  }
+}
+
+fields.forEach(f => {
+  const input = document.getElementById(f.id);
+  if (input) {
+    input.addEventListener('input', () => updatePreview(f));
+    updatePreview(f); // 初始化
+  }
+});
+
+// 重設按鈕
+document.getElementById('reset-btn').addEventListener('click', () => {
+  Object.keys(defaults).forEach(key => {
+    const input = document.getElementById(key);
+    if (input) {
+      input.value = defaults[key];
+      const field = fields.find(f => f.id === key);
+      if (field) updatePreview(field);
+    }
+  });
+});
+
+// ============================================================
+// 浮水印網格產生
+// ============================================================
+const wmGrid = document.getElementById('wm-grid');
+const wmTexts = ['KLY. STUDIO', '柯研所', 'PROTECTED', 'PREVIEW', 'KLY. STUDIO', 'DO NOT COPY', '柯研所', 'KLY · 2026'];
+for (let i = 0; i < 80; i++) {
+  const span = document.createElement('span');
+  span.textContent = wmTexts[i % wmTexts.length];
+  wmGrid.appendChild(span);
+}
+
+// ============================================================
+// 防複製機制
+// ============================================================
+
+// 1. 防右鍵
+document.addEventListener('contextmenu', e => {
+  // 不擋編輯欄位的右鍵(讓使用者可以正常輸入文字)
+  if (e.target.closest('.editor-panel')) return;
+  e.preventDefault();
+  return false;
+});
+
+// 2. 防拖曳圖片與元素
+document.addEventListener('dragstart', e => {
+  if (e.target.closest('.editor-panel')) return;
+  e.preventDefault();
+  return false;
+});
+
+// 3. 防選取(編輯區除外)
+document.addEventListener('selectstart', e => {
+  if (e.target.closest('.editor-panel')) return;
+  e.preventDefault();
+  return false;
+});
+
+// 4. 防複製鍵盤快捷鍵
+document.addEventListener('keydown', e => {
+  // 在編輯欄位內,放行所有快捷鍵
+  if (e.target.closest('.editor-panel')) return;
+
+  const ctrl = e.ctrlKey || e.metaKey;
+  const blocked = [
+    ctrl && e.key === 's',           // Ctrl+S 儲存頁面
+    ctrl && e.key === 'u',           // Ctrl+U 檢視原始碼
+    ctrl && e.key === 'p',           // Ctrl+P 列印
+    ctrl && e.shiftKey && e.key === 'i', // DevTools
+    ctrl && e.shiftKey && e.key === 'I',
+    ctrl && e.shiftKey && e.key === 'j',
+    ctrl && e.shiftKey && e.key === 'J',
+    ctrl && e.shiftKey && e.key === 'c',
+    ctrl && e.shiftKey && e.key === 'C',
+    e.key === 'F12',                  // DevTools
+    e.key === 'PrintScreen'           // 截圖鍵
+  ];
+  if (blocked.some(Boolean)) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key === 'PrintScreen') {
+      // PrintScreen 時嘗試清空剪貼簿
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('KLY. studio · Protected Preview · Do Not Copy').catch(() => {});
+      }
+    }
+    return false;
+  }
+});
+
+// 5. 偵測開發者工具
+const warnBox = document.getElementById('devtools-warn');
+const devtoolsThreshold = 160;
+let devtoolsOpen = false;
+
+function checkDevTools() {
+  const widthDiff = window.outerWidth - window.innerWidth;
+  const heightDiff = window.outerHeight - window.innerHeight;
+  const isOpen = widthDiff > devtoolsThreshold || heightDiff > devtoolsThreshold;
+
+  if (isOpen && !devtoolsOpen) {
+    devtoolsOpen = true;
+    warnBox.classList.add('show');
+  } else if (!isOpen && devtoolsOpen) {
+    devtoolsOpen = false;
+    warnBox.classList.remove('show');
+  }
+}
+setInterval(checkDevTools, 800);
+
+// 6. 視窗失焦時模糊預覽(防截圖工具切換窗口)
+const stage = document.getElementById('preview-stage');
+window.addEventListener('blur', () => {
+  if (stage) stage.style.filter = 'blur(20px)';
+});
+window.addEventListener('focus', () => {
+  if (stage) stage.style.filter = '';
+});
+
+// 7. 偵測剪貼簿讀取嘗試,模糊預覽 1 秒
+document.addEventListener('copy', e => {
+  if (e.target.closest('.editor-panel')) return;
+  e.preventDefault();
+  if (e.clipboardData) {
+    e.clipboardData.setData('text/plain', 'KLY. studio · Protected Preview · Do Not Copy');
+  }
+});
+
+// 8. 阻止圖片儲存(背景圖片無法被儲存,但仍進一步保護)
+document.querySelectorAll('img').forEach(img => {
+  img.addEventListener('mousedown', e => e.preventDefault());
+  img.setAttribute('draggable', 'false');
+});
+
+console.log('%cKLY. studio · Protected Preview', 'font-family: serif; font-size: 24px; color: #8b2e1f; font-style: italic;');
+console.log('%c本頁面為受保護的試用預覽,所有內容版權歸 KLY. studio 柯研所所有。', 'font-size: 12px; color: #6b665e;');
+</script>
+</body>
+</html>
