@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S-04 新品上市包模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+
+.scene-tech-1 { background: linear-gradient(180deg, #2a3a4a 0%, #1a2530 100%); color: #fff; padding: 22px; display: flex; flex-direction: column; }
+.scene-tech-1::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(0deg, transparent 0, transparent 19px, rgba(255,255,255,0.04) 19px, rgba(255,255,255,0.04) 20px), linear-gradient(90deg, transparent 0, transparent 19px, rgba(255,255,255,0.04) 19px, rgba(255,255,255,0.04) 20px); }
+.scene-tech-1 > * { position: relative; z-index: 1; }
+.scene-tech-1 .top-row { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+.scene-tech-1 .top-tag { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3em; color: #6ec5ff; }
+.scene-tech-1 .top-num { font-family: var(--font-mono); font-size: 8px; color: rgba(255,255,255,0.5); letter-spacing: 0.25em; }
+.scene-tech-1 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.scene-tech-1 .coming-en { font-family: var(--font-serif-en); font-style: italic; font-size: 13px; color: #6ec5ff; letter-spacing: 0.3em; margin-bottom: 8px; }
+.scene-tech-1 .coming-tc { font-family: var(--font-mincho); font-weight: 600; font-size: 32px; line-height: 1.3; letter-spacing: 0.08em; word-break: break-word; margin-bottom: 16px; }
+.scene-tech-1 .product-cn { font-family: var(--font-mincho); font-weight: 500; font-size: 16px; color: rgba(255,255,255,0.8); letter-spacing: 0.1em; word-break: break-word; }
+.scene-tech-1 .bottom-line { display: flex; gap: 6px; align-items: center; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.15); }
+.scene-tech-1 .progress { flex: 1; height: 2px; background: rgba(255,255,255,0.1); position: relative; }
+.scene-tech-1 .progress::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 70%; background: #6ec5ff; }
+.scene-tech-1 .progress-text { font-family: var(--font-mono); font-size: 8px; color: #6ec5ff; letter-spacing: 0.2em; }
+
+/* Post 2: 規格表 */
+.scene-tech-2 { background: #f0f3f7; color: #1a2530; padding: 22px; display: flex; flex-direction: column; }
+.scene-tech-2 > * { position: relative; z-index: 1; }
+.scene-tech-2::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(90deg, transparent 0, transparent 19px, rgba(26,37,48,0.03) 19px, rgba(26,37,48,0.03) 20px); }
+.scene-tech-2 .top-row { padding-bottom: 12px; border-bottom: 2px solid #1a2530; display: flex; justify-content: space-between; }
+.scene-tech-2 .top-tag { font-family: var(--font-mono); font-size: 8px; color: #2a3a4a; letter-spacing: 0.3em; }
+.scene-tech-2 .product-name { font-family: var(--font-mincho); font-weight: 600; font-size: 22px; letter-spacing: 0.1em; line-height: 1.3; padding: 14px 0; word-break: break-word; }
+.scene-tech-2 .specs-list { flex: 1; padding: 8px 0; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.scene-tech-2 .spec-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dotted rgba(26,37,48,0.2); font-size: 11px; }
+.scene-tech-2 .spec-key { font-family: var(--font-mono); color: rgba(26,37,48,0.6); letter-spacing: 0.15em; }
+.scene-tech-2 .spec-val { font-family: var(--font-mincho); font-weight: 500; color: #1a2530; letter-spacing: 0.06em; }
+.scene-tech-2 .bottom-row { padding-top: 12px; border-top: 2px solid #1a2530; display: flex; justify-content: space-between; align-items: center; }
+.scene-tech-2 .bottom-en { font-family: var(--font-serif-en); font-style: italic; font-size: 10px; color: #2a3a4a; letter-spacing: 0.25em; }
+.scene-tech-2 .bottom-arrow { font-family: var(--font-serif-en); font-size: 16px; color: #2a3a4a; }
+
+/* Post 3: 倒數 + CTA */
+.scene-tech-3 { background: #1a2530; color: #fff; padding: 22px; display: flex; flex-direction: column; }
+.scene-tech-3::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(110,197,255,0.15) 0%, transparent 60%); }
+.scene-tech-3 > * { position: relative; z-index: 1; }
+.scene-tech-3 .top-tag { text-align: center; font-family: var(--font-mono); font-size: 9px; color: #6ec5ff; letter-spacing: 0.3em; padding-bottom: 12px; }
+.scene-tech-3 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-tech-3 .launch-en { font-family: var(--font-serif-en); font-style: italic; font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 0.3em; margin-bottom: 14px; }
+.scene-tech-3 .launch-date { font-family: var(--font-mincho); font-weight: 700; font-size: 36px; letter-spacing: 0.05em; line-height: 1.1; margin-bottom: 8px; }
+.scene-tech-3 .launch-time { font-family: var(--font-mono); font-size: 11px; color: #6ec5ff; letter-spacing: 0.25em; margin-bottom: 24px; }
+.scene-tech-3 .cta-btn { display: inline-block; padding: 10px 24px; border: 1px solid #6ec5ff; color: #6ec5ff; font-family: var(--font-mincho); font-weight: 500; font-size: 12px; letter-spacing: 0.2em; }
+.scene-tech-3 .bottom { text-align: center; padding-top: 8px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3em; color: rgba(255,255,255,0.4); }
+
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">S—04</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">S-04 新品上市包</span>
+    </div>
+    <div class="page-num">S — 04</div>
+    <div class="page-label-en">SOCIAL POST · LAUNCH PACK</div>
+    <h1 class="page-title">新品上市包<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">八張貼文 + 一支介紹影片,完整新品宣傳組合。藍灰科技感,適合科技、3C、智能產品。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版顯示 3 張代表性貼文(預告、規格、發售)。實際購買為 8 張貼文 + 1 支介紹影片。</div>
+
+      <div class="field-group">
+        <label class="field-label">預告標籤<span class="count" id="count-tag">0 / 16</span></label>
+        <input type="text" class="field-input" id="tag" maxlength="16" value="COMING SOON">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">英文標題<span class="count" id="count-coming-en">0 / 24</span></label>
+        <input type="text" class="field-input" id="coming-en" maxlength="24" value="Launching Soon">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">中文標題<span class="count" id="count-coming-tc">0 / 8</span></label>
+        <input type="text" class="field-input" id="coming-tc" maxlength="8" value="即將上市">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">產品名稱<span class="count" id="count-product">0 / 18</span></label>
+        <input type="text" class="field-input" id="product" maxlength="18" value="智慧型藍牙耳機 第三代">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">規格頁標籤<span class="count" id="count-spec-tag">0 / 16</span></label>
+        <input type="text" class="field-input" id="spec-tag" maxlength="16" value="PRODUCT SPEC">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">產品名稱(規格頁)<span class="count" id="count-spec-name">0 / 18</span></label>
+        <input type="text" class="field-input" id="spec-name" maxlength="18" value="智慧型藍牙耳機 第三代">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">規格 1 - 續航<span class="count" id="count-s1">0 / 12</span></label>
+        <input type="text" class="field-input" id="s1" maxlength="12" value="36 小時">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">規格 2 - 連線<span class="count" id="count-s2">0 / 16</span></label>
+        <input type="text" class="field-input" id="s2" maxlength="16" value="5.4 LE Audio">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">規格 3 - 重量<span class="count" id="count-s3">0 / 8</span></label>
+        <input type="text" class="field-input" id="s3" maxlength="8" value="42 g">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">規格 4 - 功能<span class="count" id="count-s4">0 / 10</span></label>
+        <input type="text" class="field-input" id="s4" maxlength="10" value="主動降噪">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">發售日期<span class="count" id="count-date">0 / 16</span></label>
+        <input type="text" class="field-input" id="date" maxlength="16" value="2026 / 06 / 15">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">發售時間<span class="count" id="count-time">0 / 20</span></label>
+        <input type="text" class="field-input" id="time" maxlength="20" value="21:00 ONLINE LIVE">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">CTA 按鈕<span class="count" id="count-cta">0 / 12</span></label>
+        <input type="text" class="field-input" id="cta" maxlength="12" value="立即預購 →">
+        
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=S-04" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">S-04 · LIVE PREVIEW</div>
+          <h3>新品上市包</h3>
+          <div class="en">Product Launch Pack</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>4,200</div>
+          <div class="price-note">8 POSTS + 1 VIDEO</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        
+        <div class="post-frame">
+          <div class="phone-label">POST 01 · TEASER</div>
+          <div class="post-screen"><div class="scene scene-tech-1">
+            <div class="top-row"><span class="top-tag" id="p-tag">COMING SOON</span><span class="top-num">01 / 08</span></div>
+            <div class="body">
+              <div class="coming-en" id="p-coming-en">Launching Soon</div>
+              <div class="coming-tc" id="p-coming-tc">即將上市</div>
+              <div class="product-cn" id="p-product">智慧型藍牙耳機 第三代</div>
+            </div>
+            <div class="bottom-line"><div class="progress"></div><span class="progress-text">70%</span></div>
+</div></div>
+        </div>
+        <div class="post-frame">
+          <div class="phone-label">POST 02 · SPECS</div>
+          <div class="post-screen"><div class="scene scene-tech-2">
+            <div class="top-row"><span class="top-tag" id="p-spec-tag">PRODUCT SPEC</span><span class="top-tag">02 / 08</span></div>
+            <div class="product-name" id="p-spec-name">智慧型藍牙耳機 第三代</div>
+            <div class="specs-list">
+              <div class="spec-row"><span class="spec-key">DURATION</span><span class="spec-val" id="p-s1">36 小時</span></div>
+              <div class="spec-row"><span class="spec-key">BLUETOOTH</span><span class="spec-val" id="p-s2">5.4 LE Audio</span></div>
+              <div class="spec-row"><span class="spec-key">WEIGHT</span><span class="spec-val" id="p-s3">42 g</span></div>
+              <div class="spec-row"><span class="spec-key">FEATURE</span><span class="spec-val" id="p-s4">主動降噪</span></div>
+            </div>
+            <div class="bottom-row"><span class="bottom-en">SCROLL FOR MORE</span><span class="bottom-arrow">→</span></div>
+</div></div>
+        </div>
+        <div class="post-frame">
+          <div class="phone-label">POST 03 · LAUNCH</div>
+          <div class="post-screen"><div class="scene scene-tech-3">
+            <div class="top-tag">LAUNCH</div>
+            <div class="body">
+              <div class="launch-en">RELEASE DATE</div>
+              <div class="launch-date" id="p-date">2026 / 06 / 15</div>
+              <div class="launch-time" id="p-time">21:00 ONLINE LIVE</div>
+              <div class="cta-btn" id="p-cta">立即預購 →</div>
+            </div>
+            <div class="bottom">— LIMITED PRE-ORDER —</div>
+</div></div>
+        </div>
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為高畫質,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">方形 1:1</div><div class="value-en">1080 × 1080 px</div></div>
+      <div class="info-cell"><div class="label">QUANTITY</div><div class="value">8 + 1</div><div class="value-en">貼文 + 影片</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">7 工作天</div><div class="value-en">Within 7 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">PNG + MP4</div><div class="value-en">可編輯版本</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>8 張上市宣傳貼文(預告、規格、特色、評測等)</li>
+    <li>1 支 30 秒新品介紹影片</li>
+    <li>科技藍灰配色 + 數據視覺化</li>
+    <li>產品規格表完整呈現</li>
+    <li>倒數計時與發售資訊版面</li>
+    <li>社群預告劇情腳本建議</li>
+    <li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>3C、電子產品品牌</li>
+    <li>智能裝置、IoT 品牌</li>
+    <li>科技新創、Hardware 募資</li>
+    <li>汽車、機車品牌</li>
+    <li>精品配件、機械錶</li>
+    <li>專業器材、相機</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=S-04" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields(
+  [{ id: 'tag', preview: 'p-tag', count: 'count-tag', max: 16 }, { id: 'coming-en', preview: 'p-coming-en', count: 'count-coming-en', max: 24 }, { id: 'coming-tc', preview: 'p-coming-tc', count: 'count-coming-tc', max: 8 }, { id: 'product', preview: 'p-product', count: 'count-product', max: 18 }, { id: 'spec-tag', preview: 'p-spec-tag', count: 'count-spec-tag', max: 16 }, { id: 'spec-name', preview: 'p-spec-name', count: 'count-spec-name', max: 18 }, { id: 's1', preview: 'p-s1', count: 'count-s1', max: 12 }, { id: 's2', preview: 'p-s2', count: 'count-s2', max: 16 }, { id: 's3', preview: 'p-s3', count: 'count-s3', max: 8 }, { id: 's4', preview: 'p-s4', count: 'count-s4', max: 10 }, { id: 'date', preview: 'p-date', count: 'count-date', max: 16 }, { id: 'time', preview: 'p-time', count: 'count-time', max: 20 }, { id: 'cta', preview: 'p-cta', count: 'count-cta', max: 12 }],
+  {tag: "COMING SOON", coming-en: "Launching Soon", coming-tc: "即將上市", product: "智慧型藍牙耳機 第三代", spec-tag: "PRODUCT SPEC", spec-name: "智慧型藍牙耳機 第三代", s1: "36 小時", s2: "5.4 LE Audio", s3: "42 g", s4: "主動降噪", date: "2026 / 06 / 15", time: "21:00 ONLINE LIVE", cta: "立即預購 →"}
+);
+</script>
+</body>
+</html>

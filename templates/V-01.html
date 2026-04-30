@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-01 美食誘惑模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+/* ===== V-01 美食誘惑 · 暖橘金色調 ===== */
+.scene-1 {
+  background: radial-gradient(ellipse at top, #d97a3c 0%, #8b3a1a 50%, #2d1810 100%);
+  color: #fff;
+}
+.scene-1::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255,200,120,0.35) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(255,180,80,0.25) 0%, transparent 40%);
+  animation: warmGlow 8s ease-in-out infinite;
+}
+@keyframes warmGlow {
+  0%,100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.s1-content {
+  position: relative; z-index: 2;
+  height: 100%; padding: 28px 22px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.s1-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  color: rgba(255,220,180,0.8); letter-spacing: 0.3em;
+}
+.s1-body { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.s1-headline {
+  font-family: var(--font-mincho); font-weight: 600;
+  font-size: 36px; line-height: 1.3;
+  letter-spacing: 0.12em; word-break: break-word;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  background: linear-gradient(180deg, #fff 0%, #ffd9a8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.s1-sub {
+  font-family: var(--font-serif-en); font-style: italic;
+  font-size: 14px; color: rgba(255,220,180,0.85);
+  letter-spacing: 0.25em;
+}
+.s1-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.s1-num { font-family: var(--font-serif-en); font-style: italic; font-size: 14px; color: rgba(255,220,180,0.6); }
+.s1-mark { font-family: var(--font-mono); font-size: 9px; color: rgba(255,220,180,0.5); letter-spacing: 0.3em; }
+
+/* Scene 2: 食物特寫 */
+.scene-2 {
+  background:
+    radial-gradient(circle at 50% 60%, #c5662a 0%, #6b2d10 60%, #1a0a05 100%);
+  color: #fff;
+}
+.scene-2::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    repeating-radial-gradient(circle at 50% 60%, transparent 0, transparent 30px, rgba(255,200,120,0.06) 30px, rgba(255,200,120,0.06) 31px);
+}
+.s2-content { position: relative; z-index: 2; height: 100%; padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.s2-tag {
+  font-family: var(--font-mono); font-size: 9px;
+  color: rgba(255,220,180,0.7); letter-spacing: 0.3em;
+}
+.s2-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.s2-name-en {
+  font-family: var(--font-serif-en); font-style: italic;
+  font-size: 13px; color: #ffb86c;
+  letter-spacing: 0.3em; margin-bottom: 8px; text-transform: uppercase;
+}
+.s2-name {
+  font-family: var(--font-mincho); font-weight: 600;
+  font-size: 40px; line-height: 1.2; letter-spacing: 0.06em;
+  word-break: break-word; margin-bottom: 16px;
+  text-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+.s2-desc {
+  font-family: var(--font-serif-tc); font-size: 11px; line-height: 1.9;
+  color: rgba(255,220,180,0.85); letter-spacing: 0.06em; word-break: break-word;
+}
+.s2-stamp {
+  position: absolute; top: 40px; right: 22px; z-index: 3;
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid rgba(255,200,120,0.4);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  font-family: var(--font-mincho); transform: rotate(-12deg);
+}
+.s2-stamp .top { font-size: 9px; color: #ffb86c; letter-spacing: 0.2em; }
+.s2-stamp .mid {
+  font-family: var(--font-serif-en); font-style: italic;
+  font-size: 14px; color: #ffd9a8; line-height: 1; margin: 4px 0;
+}
+.s2-stamp .bot { font-size: 7px; color: rgba(255,220,180,0.6); letter-spacing: 0.2em; }
+
+.s2-bottom {
+  border-top: 1px solid rgba(255,200,120,0.2);
+  padding-top: 12px; display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 8px;
+  color: rgba(255,220,180,0.5); letter-spacing: 0.25em;
+}
+
+/* Scene 3: CTA */
+.scene-3 {
+  background: linear-gradient(180deg, #f4ebd8 0%, #d4a574 100%);
+  color: #2d1810;
+}
+.scene-3::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0, transparent 20px, rgba(139,58,26,0.04) 20px, rgba(139,58,26,0.04) 21px);
+}
+.s3-content { position: relative; z-index: 2; height: 100%; padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.s3-tag { font-family: var(--font-mono); font-size: 9px; color: rgba(45,24,16,0.6); letter-spacing: 0.3em; }
+.s3-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.s3-en {
+  font-family: var(--font-serif-en); font-style: italic;
+  font-size: 14px; color: #8b3a1a; letter-spacing: 0.3em;
+  margin-bottom: 16px; text-transform: uppercase;
+}
+.s3-cta {
+  font-family: var(--font-mincho); font-weight: 600;
+  font-size: 30px; line-height: 1.4; letter-spacing: 0.1em;
+  color: #2d1810; margin-bottom: 24px; word-break: break-word; max-width: 200px;
+}
+.s3-info {
+  border-top: 1px solid rgba(45,24,16,0.2);
+  border-bottom: 1px solid rgba(45,24,16,0.2);
+  padding: 12px 24px; margin-bottom: 16px;
+}
+.s3-info-label { font-family: var(--font-mono); font-size: 8px; color: rgba(45,24,16,0.5); letter-spacing: 0.3em; margin-bottom: 4px; }
+.s3-info-text { font-family: var(--font-mincho); font-weight: 500; font-size: 13px; color: #2d1810; letter-spacing: 0.08em; }
+.s3-bottom {
+  text-align: center; font-family: var(--font-serif-en); font-style: italic;
+  font-size: 10px; color: rgba(45,24,16,0.6); letter-spacing: 0.2em;
+}
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">V—01</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">V-01 美食誘惑</span>
+    </div>
+    <div class="page-num">V — 01</div>
+    <div class="page-label-en">SHORT VIDEO · FOOD REELS</div>
+    <h1 class="page-title">美食誘惑<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">為餐飲、飲料、甜點打造的直式短片,以光影與食材質感誘人駐足。<br>輸入您的內容,即時預覽暖橘金調的食慾視覺。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版以低解析度與浮水印呈現。實際成品為高畫質影片,含光影特效、配樂、慢動作運鏡。</div>
+
+      <div class="field-group">
+        <label class="field-label">開頭誘人標語<span class="count" id="count-hook">0 / 12</span></label>
+        <input type="text" class="field-input" id="hook" maxlength="12" value="今日上市">
+        <div class="field-hint">勾起食慾的開場字,例:今日上市、剛出爐、限定。</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">英文副標<span class="count" id="count-sub">0 / 20</span></label>
+        <input type="text" class="field-input" id="sub" maxlength="20" value="Fresh from the oven">
+      </div>
+      <div class="field-group">
+        <label class="field-label">餐點英文名<span class="count" id="count-en">0 / 24</span></label>
+        <input type="text" class="field-input" id="en" maxlength="24" value="Signature Dish">
+      </div>
+      <div class="field-group">
+        <label class="field-label">餐點名稱<span class="count" id="count-name">0 / 8</span></label>
+        <input type="text" class="field-input" id="name" maxlength="8" value="招牌牛肉麵">
+        <div class="field-hint">2—6 字最有力,作為主視覺主角。</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">餐點描述<span class="count" id="count-desc">0 / 30</span></label>
+        <input type="text" class="field-input" id="desc" maxlength="30" value="慢燉八小時的湯頭,只為這一碗">
+      </div>
+      <div class="field-group">
+        <label class="field-label">CTA 行動呼籲<span class="count" id="count-cta">0 / 10</span></label>
+        <input type="text" class="field-input" id="cta" maxlength="10" value="立即預訂">
+      </div>
+      <div class="field-group">
+        <label class="field-label">店家資訊<span class="count" id="count-info">0 / 16</span></label>
+        <input type="text" class="field-input" id="info" maxlength="16" value="台中市西區美食街">
+        <div class="field-hint">店名、地址或電話。</div>
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=V-01" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">V—01 · LIVE PREVIEW</div>
+          <h3>美食誘惑</h3>
+          <div class="en">Food Reels</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>2,800</div>
+          <div class="price-note">SINGLE TEMPLATE · 15-30 SEC</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 01 · HOOK</div>
+          <div class="phone-screen"><div class="scene scene-1">
+            <div class="s1-content">
+              <div class="s1-tag">V-01 · FOOD</div>
+              <div class="s1-body">
+                <div class="s1-headline" id="p-hook">今日上市</div>
+                <div class="s1-sub" id="p-sub">Fresh from the oven</div>
+              </div>
+              <div class="s1-bottom"><span class="s1-num">No.001</span><span class="s1-mark">FOOD</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 02 · DISH</div>
+          <div class="phone-screen"><div class="scene scene-2">
+            <div class="s2-stamp"><span class="top">招牌</span><span class="mid">No.1</span><span class="bot">CHEF</span></div>
+            <div class="s2-content">
+              <div class="s2-tag">SIGNATURE · 30 SEC</div>
+              <div class="s2-body">
+                <div class="s2-name-en" id="p-en">Signature Dish</div>
+                <div class="s2-name" id="p-name">招牌牛肉麵</div>
+                <div class="s2-desc" id="p-desc">慢燉八小時的湯頭,只為這一碗</div>
+              </div>
+              <div class="s2-bottom"><span>FRESH DAILY</span><span>SINCE 2026</span></div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 03 · CTA</div>
+          <div class="phone-screen"><div class="scene scene-3">
+            <div class="s3-content">
+              <div class="s3-tag">RESERVATION</div>
+              <div class="s3-body">
+                <div class="s3-en">ORDER NOW</div>
+                <div class="s3-cta" id="p-cta">立即預訂</div>
+                <div class="s3-info">
+                  <div class="s3-info-label">VISIT US</div>
+                  <div class="s3-info-text" id="p-info">台中市西區美食街</div>
+                </div>
+              </div>
+              <div class="s3-bottom">— Tap to book your table —</div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為 1080×1920 高畫質 MP4,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">直式 9:16</div><div class="value-en">1080 × 1920 px</div></div>
+      <div class="info-cell"><div class="label">DURATION</div><div class="value">15—30 秒</div><div class="value-en">3 場景銜接</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">5 工作天</div><div class="value-en">Within 5 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">MP4 H.264</div><div class="value-en">含 IG / TT 規格</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>15—30 秒完整影片(MP4 H.264)</li><li>食慾色調光影特效</li><li>慢動作食物特寫運鏡風格</li>
+    <li>免費商用配樂選擇 3 首</li><li>專屬美食調色處理</li><li>含 IG Reels / TikTok 兩種規格</li><li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>餐廳、咖啡廳、烘焙坊</li><li>飲料品牌、手搖店</li><li>甜點、蛋糕、伴手禮</li>
+    <li>食材、調味料品牌</li><li>美食外送平台</li><li>食品電商新品上架</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=V-01" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields([
+  { id: 'hook', preview: 'p-hook', count: 'count-hook', max: 12 },
+  { id: 'sub', preview: 'p-sub', count: 'count-sub', max: 20 },
+  { id: 'en', preview: 'p-en', count: 'count-en', max: 24 },
+  { id: 'name', preview: 'p-name', count: 'count-name', max: 8 },
+  { id: 'desc', preview: 'p-desc', count: 'count-desc', max: 30 },
+  { id: 'cta', preview: 'p-cta', count: 'count-cta', max: 10 },
+  { id: 'info', preview: 'p-info', count: 'count-info', max: 16 }
+], {
+  hook: '今日上市', sub: 'Fresh from the oven', en: 'Signature Dish',
+  name: '招牌牛肉麵', desc: '慢燉八小時的湯頭,只為這一碗',
+  cta: '立即預訂', info: '台中市西區美食街'
+});
+</script>
+</body>
+</html>

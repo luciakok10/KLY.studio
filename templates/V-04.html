@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-04 品牌故事模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+
+.scene-1 {
+  background: #0a0a0a;
+  color: #fff;
+}
+.scene-1::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(139,46,31,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.05) 0%, transparent 60%);
+}
+.scene-1 .cinema-bars { position: absolute; inset: 0; pointer-events: none; }
+.scene-1 .cinema-bars::before, .scene-1 .cinema-bars::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 28px;
+  background: #000;
+}
+.scene-1 .cinema-bars::before { top: 0; }
+.scene-1 .cinema-bars::after { bottom: 0; }
+.scene-1 .s1-content {
+  position: relative; z-index: 2; height: 100%; padding: 50px 22px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.scene-1 .s1-tag { font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.5); letter-spacing: 0.3em; }
+.scene-1 .s1-body { flex: 1; display: flex; align-items: center; justify-content: center; }
+.scene-1 .s1-quote {
+  font-family: var(--font-serif-tc); font-weight: 300;
+  font-size: 18px; line-height: 1.9; letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.95); text-align: center;
+  font-style: italic; word-break: break-word;
+}
+.scene-1 .s1-quote::before, .scene-1 .s1-quote::after {
+  content: '"'; font-family: var(--font-serif-en);
+  font-size: 32px; color: rgba(184,90,72,0.6); display: block;
+}
+.scene-1 .s1-quote::before { margin-bottom: -8px; }
+.scene-1 .s1-quote::after { margin-top: -8px; }
+.scene-1 .s1-bottom { font-family: var(--font-serif-en); font-style: italic; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.3em; text-align: center; }
+
+/* Scene 2: 品牌名 */
+.scene-2 {
+  background: #0a0a0a; color: #fff;
+}
+.scene-2::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(139,46,31,0.15) 100%),
+    repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 3px);
+}
+.scene-2 .s2-content {
+  position: relative; z-index: 2; height: 100%; padding: 40px 22px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.scene-2 .s2-since { font-family: var(--font-serif-en); font-style: italic; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.4em; text-align: center; }
+.scene-2 .s2-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-2 .s2-line { width: 32px; height: 1px; background: rgba(184,90,72,0.6); margin-bottom: 16px; }
+.scene-2 .s2-name {
+  font-family: var(--font-mincho); font-weight: 600; font-size: 36px;
+  line-height: 1.3; letter-spacing: 0.2em; word-break: break-word; margin-bottom: 12px;
+}
+.scene-2 .s2-name-en { font-family: var(--font-serif-en); font-style: italic; font-size: 14px; color: rgba(184,90,72,0.7); letter-spacing: 0.3em; }
+.scene-2 .s2-tagline {
+  font-family: var(--font-serif-tc); font-weight: 300; font-size: 13px;
+  line-height: 1.9; color: rgba(255,255,255,0.7); letter-spacing: 0.1em;
+  text-align: center; margin-top: 24px; max-width: 200px; word-break: break-word;
+}
+.scene-2 .s2-bottom { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 8px; color: rgba(255,255,255,0.3); letter-spacing: 0.3em; }
+
+/* Scene 3: CTA */
+.scene-3 {
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%); color: #fff;
+}
+.scene-3::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 60%, rgba(184,90,72,0.2) 0%, transparent 60%);
+}
+.scene-3 .s3-content { position: relative; z-index: 2; height: 100%; padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.scene-3 .s3-tag { font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.5); letter-spacing: 0.3em; }
+.scene-3 .s3-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-3 .s3-en { font-family: var(--font-serif-en); font-style: italic; font-size: 14px; color: rgba(184,90,72,0.85); letter-spacing: 0.3em; margin-bottom: 16px; }
+.scene-3 .s3-cta { font-family: var(--font-mincho); font-weight: 500; font-size: 26px; line-height: 1.5; letter-spacing: 0.15em; margin-bottom: 28px; word-break: break-word; max-width: 200px; }
+.scene-3 .s3-website { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.7); letter-spacing: 0.2em; padding: 10px 24px; border: 1px solid rgba(255,255,255,0.2); }
+.scene-3 .s3-bottom { text-align: center; font-family: var(--font-serif-en); font-style: italic; font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.2em; }
+
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">V—04</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">V-04 品牌故事</span>
+    </div>
+    <div class="page-num">V — 04</div>
+    <div class="page-label-en">SHORT VIDEO · BRAND STORY</div>
+    <h1 class="page-title">品牌故事<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">六十秒的品牌敘事直式短片,適合形象推廣與社群品牌介紹。深色電影感調性。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版以低解析度與浮水印呈現。實際成品為電影級調色 + 緩緩推進的鏡頭 + 沉穩配樂。</div>
+
+      <div class="field-group">
+        <label class="field-label">開場名言<span class="count" id="count-quote">0 / 24</span></label>
+        <input type="text" class="field-input" id="quote" maxlength="24" value="每一個品牌,都從一個信念開始。">
+        <div class="field-hint">一句打動人心的核心理念。</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">創立資訊<span class="count" id="count-since">0 / 28</span></label>
+        <input type="text" class="field-input" id="since" maxlength="28" value="EST. 2026 · TAICHUNG">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">品牌中文名<span class="count" id="count-name">0 / 8</span></label>
+        <input type="text" class="field-input" id="name" maxlength="8" value="柯研所">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">品牌英文名<span class="count" id="count-name-en">0 / 16</span></label>
+        <input type="text" class="field-input" id="name-en" maxlength="16" value="KLY. STUDIO">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">品牌精神標語<span class="count" id="count-tagline">0 / 28</span></label>
+        <input type="text" class="field-input" id="tagline" maxlength="28" value="以匠人之心,為品牌打磨每一幀畫面">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">CTA<span class="count" id="count-cta">0 / 12</span></label>
+        <input type="text" class="field-input" id="cta" maxlength="12" value="了解更多品牌故事">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">網站<span class="count" id="count-website">0 / 20</span></label>
+        <input type="text" class="field-input" id="website" maxlength="20" value="kly.studio">
+        
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=V-04" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">V-04 · LIVE PREVIEW</div>
+          <h3>品牌故事</h3>
+          <div class="en">Brand Story 60s</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>5,800</div>
+          <div class="price-note">SINGLE TEMPLATE · 60 SEC</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 01 · QUOTE</div>
+          <div class="phone-screen"><div class="scene scene-1">
+            <div class="cinema-bars"></div>
+            <div class="s1-content">
+              <div class="s1-tag">V-04 · BRAND STORY · 60 SEC</div>
+              <div class="s1-body">
+                <div class="s1-quote" id="p-quote">每一個品牌,都從一個信念開始。</div>
+              </div>
+              <div class="s1-bottom">— A KLY. studio film —</div>
+            </div>
+          </div></div>
+        </div>
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 02 · BRAND</div>
+          <div class="phone-screen"><div class="scene scene-2">
+            <div class="s2-content">
+              <div class="s2-since" id="p-since">EST. 2026 · TAICHUNG</div>
+              <div class="s2-body">
+                <div class="s2-line"></div>
+                <div class="s2-name" id="p-name">柯研所</div>
+                <div class="s2-name-en" id="p-name-en">KLY. STUDIO</div>
+                <div class="s2-tagline" id="p-tagline">以匠人之心,為品牌打磨每一幀畫面</div>
+              </div>
+              <div class="s2-bottom"><span>FILM No.001</span><span>2026</span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 03 · CTA</div>
+          <div class="phone-screen"><div class="scene scene-3">
+            <div class="s3-content">
+              <div class="s3-tag">DISCOVER MORE</div>
+              <div class="s3-body">
+                <div class="s3-en">VISIT US</div>
+                <div class="s3-cta" id="p-cta">了解更多品牌故事</div>
+                <div class="s3-website" id="p-website">kly.studio</div>
+              </div>
+              <div class="s3-bottom">— Tap the link in bio —</div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為高畫質,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">直式 9:16</div><div class="value-en">1080 × 1920 px</div></div>
+      <div class="info-cell"><div class="label">DURATION</div><div class="value">60 秒</div><div class="value-en">電影級結構</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">5 工作天</div><div class="value-en">Within 5 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">MP4 H.264</div><div class="value-en">含字幕版本</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>60 秒完整影片</li>
+    <li>電影級調色處理</li>
+    <li>黑邊上下框營造影片感</li>
+    <li>緩緩推進的鏡頭設計</li>
+    <li>情感漸層配樂</li>
+    <li>含字幕版本(中英)</li>
+    <li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>品牌形象推廣</li>
+    <li>創立週年紀念片</li>
+    <li>工作室、設計師個人品牌</li>
+    <li>文創、生活風格品牌</li>
+    <li>職人手作、有故事的小品牌</li>
+    <li>創辦人理念分享</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=V-04" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields(
+  [{ id: 'quote', preview: 'p-quote', count: 'count-quote', max: 24 }, { id: 'since', preview: 'p-since', count: 'count-since', max: 28 }, { id: 'name', preview: 'p-name', count: 'count-name', max: 8 }, { id: 'name-en', preview: 'p-name-en', count: 'count-name-en', max: 16 }, { id: 'tagline', preview: 'p-tagline', count: 'count-tagline', max: 28 }, { id: 'cta', preview: 'p-cta', count: 'count-cta', max: 12 }, { id: 'website', preview: 'p-website', count: 'count-website', max: 20 }],
+  {quote: "每一個品牌,都從一個信念開始。", since: "EST. 2026 · TAICHUNG", name: "柯研所", name-en: "KLY. STUDIO", tagline: "以匠人之心,為品牌打磨每一幀畫面", cta: "了解更多品牌故事", website: "kly.studio"}
+);
+</script>
+</body>
+</html>

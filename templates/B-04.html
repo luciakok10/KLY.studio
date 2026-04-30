@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-04 創辦人訪談片模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+
+.scene-b4-1 { background: #1a2a25; color: #e8e0d0; padding: 28px; display: flex; flex-direction: column; }
+.scene-b4-1::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 24px; background: #000; }
+.scene-b4-1::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #000; }
+.scene-b4-1 .inner { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 0; }
+.scene-b4-1 .top { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(232,224,208,0.2); }
+.scene-b4-1 .top-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; color: #d4b87a; }
+.scene-b4-1 .top-time { font-family: var(--font-mono); font-size: 9px; color: rgba(232,224,208,0.5); letter-spacing: 0.2em; }
+.scene-b4-1 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.scene-b4-1 .ep-en { font-family: var(--font-serif-en); font-style: italic; font-size: 13px; color: #d4b87a; letter-spacing: 0.35em; margin-bottom: 10px; }
+.scene-b4-1 .ep-title { font-family: var(--font-mincho); font-weight: 700; font-size: 32px; line-height: 1.3; letter-spacing: 0.08em; word-break: break-word; margin-bottom: 12px; }
+.scene-b4-1 .guest-info { font-family: var(--font-serif-tc); font-weight: 300; font-size: 12px; line-height: 1.9; color: rgba(232,224,208,0.75); letter-spacing: 0.08em; word-break: break-word; }
+.scene-b4-1 .bottom { padding-top: 8px; border-top: 1px solid rgba(232,224,208,0.2); display: flex; justify-content: space-between; }
+.scene-b4-1 .bottom-en { font-family: var(--font-serif-en); font-style: italic; font-size: 10px; color: rgba(232,224,208,0.5); letter-spacing: 0.3em; }
+
+/* Scene 2: 訪談字卡 */
+.scene-b4-2 { background: #2d3a35; color: #e8e0d0; padding: 28px; display: flex; }
+.scene-b4-2::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 18px; background: #000; }
+.scene-b4-2::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #000; }
+.scene-b4-2 .left {
+  flex: 0 0 110px; padding-top: 12px; padding-bottom: 12px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-right: 1px solid rgba(232,224,208,0.2); padding-right: 14px;
+  position: relative; z-index: 1;
+}
+.scene-b4-2 .left-tag { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.25em; color: #d4b87a; }
+.scene-b4-2 .left-name { font-family: var(--font-mincho); font-weight: 600; font-size: 16px; letter-spacing: 0.12em; line-height: 1.3; word-break: break-word; }
+.scene-b4-2 .left-title { font-family: var(--font-serif-tc); font-weight: 300; font-size: 10px; color: rgba(212,184,122,0.85); letter-spacing: 0.1em; line-height: 1.6; word-break: break-word; margin-top: 4px; }
+.scene-b4-2 .left-bottom { font-family: var(--font-mono); font-size: 8px; color: rgba(232,224,208,0.5); letter-spacing: 0.2em; }
+.scene-b4-2 .right {
+  flex: 1; padding: 14px 0 14px 16px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 1;
+}
+.scene-b4-2 .quote-en { font-family: var(--font-serif-en); font-style: italic; font-size: 11px; color: #d4b87a; letter-spacing: 0.3em; margin-bottom: 10px; }
+.scene-b4-2 .quote { font-family: var(--font-serif-tc); font-weight: 300; font-style: italic; font-size: 16px; line-height: 1.9; letter-spacing: 0.08em; word-break: break-word; }
+.scene-b4-2 .quote::before { content: '「'; color: #d4b87a; font-family: var(--font-mincho); }
+.scene-b4-2 .quote::after { content: '」'; color: #d4b87a; font-family: var(--font-mincho); }
+
+/* Scene 3: 結尾 */
+.scene-b4-3 { background: #1a2a25; color: #e8e0d0; padding: 28px; display: flex; flex-direction: column; }
+.scene-b4-3::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 24px; background: #000; }
+.scene-b4-3::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #000; }
+.scene-b4-3 .inner { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 0; }
+.scene-b4-3 .top-tag { text-align: center; font-family: var(--font-mono); font-size: 9px; color: rgba(232,224,208,0.6); letter-spacing: 0.4em; padding-bottom: 8px; border-bottom: 1px solid rgba(232,224,208,0.2); }
+.scene-b4-3 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-b4-3 .next-en { font-family: var(--font-serif-en); font-style: italic; font-size: 13px; color: #d4b87a; letter-spacing: 0.35em; margin-bottom: 12px; }
+.scene-b4-3 .next-tc { font-family: var(--font-mincho); font-weight: 600; font-size: 24px; line-height: 1.4; letter-spacing: 0.1em; word-break: break-word; max-width: 80%; margin-bottom: 14px; }
+.scene-b4-3 .next-info { font-family: var(--font-serif-tc); font-weight: 300; font-size: 11px; color: rgba(232,224,208,0.7); letter-spacing: 0.1em; }
+.scene-b4-3 .bottom { padding-top: 8px; border-top: 1px solid rgba(232,224,208,0.2); display: flex; justify-content: space-between; }
+.scene-b4-3 .bottom-en { font-family: var(--font-serif-en); font-style: italic; font-size: 10px; letter-spacing: 0.3em; color: rgba(232,224,208,0.6); }
+
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">B—04</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">B-04 創辦人訪談片</span>
+    </div>
+    <div class="page-num">B — 04</div>
+    <div class="page-label-en">BRAND FILM · INTERVIEW</div>
+    <h1 class="page-title">創辦人訪談片<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">三分鐘訪談影片模板,深綠人文質感與電影黑邊。適合品牌、職人、創業者深度故事呈現。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版為示意。實際成品為單機或雙機拍攝、訪談字卡動態浮現、現場收音、配樂襯底。</div>
+
+      <div class="field-group">
+        <label class="field-label">系列標籤<span class="count" id="count-tag">0 / 28</span></label>
+        <input type="text" class="field-input" id="tag" maxlength="28" value="FOUNDER INTERVIEW · EP.001">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">英文小標<span class="count" id="count-en">0 / 24</span></label>
+        <input type="text" class="field-input" id="en" maxlength="24" value="A Conversation With">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">集數標題<span class="count" id="count-title">0 / 12</span></label>
+        <input type="text" class="field-input" id="title" maxlength="12" value="創辦人訪談 第一集">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">集數說明<span class="count" id="count-info">0 / 28</span></label>
+        <input type="text" class="field-input" id="info" maxlength="28" value="與 KLY. studio 創辦人柯奕伶,聊聊一個工作室的誕生">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">受訪者姓名<span class="count" id="count-name">0 / 6</span></label>
+        <input type="text" class="field-input" id="name" maxlength="6" value="柯奕伶">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">受訪者頭銜(可換行)<span class="count" id="count-title2">0 / 24</span></label>
+        <input type="text" class="field-input" id="title2" maxlength="24" value="FOUNDER KLY. STUDIO">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">訪談金句<span class="count" id="count-quote">0 / 36</span></label>
+        <input type="text" class="field-input" id="quote" maxlength="36" value="每一次的拍攝,都是與品牌的一次對話。我學著用畫面去回應,讓他們的故事被看見。">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">下集預告<span class="count" id="count-next">0 / 18</span></label>
+        <input type="text" class="field-input" id="next" maxlength="18" value="下集預告:那些被剪掉的故事">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">上線日期<span class="count" id="count-air">0 / 16</span></label>
+        <input type="text" class="field-input" id="air" maxlength="16" value="2026.06.15 上線">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">頻道連結<span class="count" id="count-link">0 / 24</span></label>
+        <input type="text" class="field-input" id="link" maxlength="24" value="YOUTUBE.COM/@KLY">
+        
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=B-04" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">B-04 · LIVE PREVIEW</div>
+          <h3>創辦人訪談片</h3>
+          <div class="en">Founder Interview</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>18,800</div>
+          <div class="price-note">3 MIN · INTERVIEW SET</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        
+        <div class="tv-frame">
+          <div class="phone-label">SCENE 01 · OPEN</div>
+          <div class="tv-screen"><div class="scene scene-b4-1">
+            <div class="inner">
+              <div class="top"><span class="top-tag" id="p-tag">FOUNDER INTERVIEW · EP.001</span><span class="top-time">00:00 / 03:00</span></div>
+              <div class="body">
+                <div class="ep-en" id="p-en">A Conversation With</div>
+                <div class="ep-title" id="p-title">創辦人訪談 第一集</div>
+                <div class="guest-info" id="p-info">與 KLY. studio 創辦人柯奕伶,聊聊一個工作室的誕生</div>
+              </div>
+              <div class="bottom"><span class="bottom-en">A KLY. STUDIO FILM</span><span class="bottom-en">2026</span></div>
+            </div>
+</div></div>
+        </div>
+        <div class="tv-frame">
+          <div class="phone-label">SCENE 02 · QUOTE</div>
+          <div class="tv-screen"><div class="scene scene-b4-2">
+            <div class="left">
+              <div class="left-tag">GUEST</div>
+              <div>
+                <div class="left-name" id="p-name">柯奕伶</div>
+                <div class="left-title" id="p-title2">FOUNDER<br>KLY. STUDIO</div>
+              </div>
+              <div class="left-bottom">EP.001</div>
+            </div>
+            <div class="right">
+              <div class="quote-en">ON CREATING A BRAND</div>
+              <div class="quote" id="p-quote">每一次的拍攝,都是與品牌的一次對話。我學著用畫面去回應,讓他們的故事被看見。</div>
+            </div>
+</div></div>
+        </div>
+        <div class="tv-frame">
+          <div class="phone-label">SCENE 03 · NEXT</div>
+          <div class="tv-screen"><div class="scene scene-b4-3">
+            <div class="inner">
+              <div class="top-tag">— TO BE CONTINUED —</div>
+              <div class="body">
+                <div class="next-en">NEXT EPISODE</div>
+                <div class="next-tc" id="p-next">下集預告:那些被剪掉的故事</div>
+                <div class="next-info" id="p-air">2026.06.15 上線</div>
+              </div>
+              <div class="bottom"><span class="bottom-en" id="p-link">YOUTUBE.COM/@KLY</span><span class="bottom-en">SUBSCRIBE</span></div>
+            </div>
+</div></div>
+        </div>
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為高畫質,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">橫式 16:9</div><div class="value-en">3840 × 2160 px</div></div>
+      <div class="info-cell"><div class="label">DURATION</div><div class="value">3 分鐘</div><div class="value-en">訪談結構</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">14 工作天</div><div class="value-en">Within 14 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">MP4 H.264</div><div class="value-en">含拍攝服務</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>3 分鐘橫式訪談影片(4K)</li>
+    <li>半天現場拍攝(含收音)</li>
+    <li>訪談字卡動態設計</li>
+    <li>電影黑邊質感呈現</li>
+    <li>中英字幕雙版本</li>
+    <li>可選配深度版(5—10 分鐘)</li>
+    <li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>創辦人形象建立</li>
+    <li>工作室、品牌深度介紹</li>
+    <li>職人、職業故事系列</li>
+    <li>人物 / 客戶見證影片</li>
+    <li>YouTube 頻道單元</li>
+    <li>招商、招生用宣傳片</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=B-04" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields(
+  [{ id: 'tag', preview: 'p-tag', count: 'count-tag', max: 28 }, { id: 'en', preview: 'p-en', count: 'count-en', max: 24 }, { id: 'title', preview: 'p-title', count: 'count-title', max: 12 }, { id: 'info', preview: 'p-info', count: 'count-info', max: 28 }, { id: 'name', preview: 'p-name', count: 'count-name', max: 6 }, { id: 'title2', preview: 'p-title2', count: 'count-title2', max: 24 }, { id: 'quote', preview: 'p-quote', count: 'count-quote', max: 36 }, { id: 'next', preview: 'p-next', count: 'count-next', max: 18 }, { id: 'air', preview: 'p-air', count: 'count-air', max: 16 }, { id: 'link', preview: 'p-link', count: 'count-link', max: 24 }],
+  {tag: "FOUNDER INTERVIEW · EP.001", en: "A Conversation With", title: "創辦人訪談 第一集", info: "與 KLY. studio 創辦人柯奕伶,聊聊一個工作室的誕生", name: "柯奕伶", title2: "FOUNDER KLY. STUDIO", quote: "每一次的拍攝,都是與品牌的一次對話。我學著用畫面去回應,讓他們的故事被看見。", next: "下集預告:那些被剪掉的故事", air: "2026.06.15 上線", link: "YOUTUBE.COM/@KLY"}
+);
+</script>
+</body>
+</html>

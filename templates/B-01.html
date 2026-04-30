@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B-01 產品功能片模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+
+.scene-b1-1 { background: linear-gradient(135deg, #0a1929 0%, #1a3a5a 100%); color: #fff; padding: 28px; display: flex; flex-direction: column; }
+.scene-b1-1::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(0deg, transparent 0, transparent 23px, rgba(110,197,255,0.05) 23px, rgba(110,197,255,0.05) 24px), linear-gradient(90deg, transparent 0, transparent 23px, rgba(110,197,255,0.05) 23px, rgba(110,197,255,0.05) 24px); }
+.scene-b1-1 > * { position: relative; z-index: 1; }
+.scene-b1-1 .top { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(110,197,255,0.3); }
+.scene-b1-1 .top-tag { font-family: var(--font-mono); font-size: 9px; color: #6ec5ff; letter-spacing: 0.3em; }
+.scene-b1-1 .top-time { font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.5); letter-spacing: 0.2em; }
+.scene-b1-1 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.scene-b1-1 .pre-en { font-family: var(--font-serif-en); font-style: italic; font-size: 14px; color: #6ec5ff; letter-spacing: 0.35em; margin-bottom: 10px; }
+.scene-b1-1 .product-name { font-family: var(--font-mincho); font-weight: 700; font-size: 36px; line-height: 1.2; letter-spacing: 0.06em; word-break: break-word; margin-bottom: 12px; }
+.scene-b1-1 .tagline { font-family: var(--font-serif-tc); font-weight: 300; font-size: 12px; line-height: 1.9; color: rgba(255,255,255,0.75); letter-spacing: 0.08em; max-width: 70%; word-break: break-word; }
+.scene-b1-1 .bottom { padding-top: 12px; border-top: 1px solid rgba(110,197,255,0.3); display: flex; justify-content: space-between; }
+.scene-b1-1 .bottom-en { font-family: var(--font-serif-en); font-style: italic; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.3em; }
+.scene-b1-1 .bottom-dot { display: flex; gap: 6px; }
+.scene-b1-1 .bottom-dot span { width: 4px; height: 4px; border-radius: 50%; background: rgba(110,197,255,0.4); }
+.scene-b1-1 .bottom-dot span:first-child { background: #6ec5ff; }
+
+/* Scene 2: 功能特色三列 */
+.scene-b1-2 { background: #f4f5f7; color: #0a1929; padding: 24px; display: flex; flex-direction: column; }
+.scene-b1-2 > * { position: relative; z-index: 1; }
+.scene-b1-2 .top-row { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #0a1929; }
+.scene-b1-2 .top-tag { font-family: var(--font-mono); font-size: 9px; color: #1a3a5a; letter-spacing: 0.3em; }
+.scene-b1-2 .features { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 0; }
+.scene-b1-2 .feature-cell { background: #fff; padding: 10px 8px; border: 1px solid rgba(10,25,41,0.1); display: flex; flex-direction: column; justify-content: space-between; }
+.scene-b1-2 .feat-num { font-family: var(--font-serif-en); font-style: italic; font-size: 18px; color: #1a3a5a; }
+.scene-b1-2 .feat-name { font-family: var(--font-mincho); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; line-height: 1.3; word-break: break-word; }
+.scene-b1-2 .feat-desc { font-family: var(--font-serif-tc); font-weight: 300; font-size: 9px; color: rgba(10,25,41,0.6); line-height: 1.7; letter-spacing: 0.04em; word-break: break-word; }
+.scene-b1-2 .bottom-row { padding-top: 10px; border-top: 1px solid rgba(10,25,41,0.2); display: flex; justify-content: space-between; }
+.scene-b1-2 .bottom-text { font-family: var(--font-mono); font-size: 9px; color: rgba(10,25,41,0.6); letter-spacing: 0.25em; }
+
+/* Scene 3: CTA */
+.scene-b1-3 { background: #0a1929; color: #fff; padding: 28px; display: flex; flex-direction: column; }
+.scene-b1-3::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(110,197,255,0.2) 0%, transparent 70%); }
+.scene-b1-3 > * { position: relative; z-index: 1; }
+.scene-b1-3 .top { display: flex; justify-content: space-between; }
+.scene-b1-3 .top-tag { font-family: var(--font-mono); font-size: 9px; color: #6ec5ff; letter-spacing: 0.3em; }
+.scene-b1-3 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-b1-3 .body-en { font-family: var(--font-serif-en); font-style: italic; font-size: 14px; color: #6ec5ff; letter-spacing: 0.35em; margin-bottom: 14px; }
+.scene-b1-3 .cta-text { font-family: var(--font-mincho); font-weight: 700; font-size: 30px; line-height: 1.4; letter-spacing: 0.1em; word-break: break-word; max-width: 80%; margin-bottom: 16px; }
+.scene-b1-3 .cta-btn { display: inline-block; padding: 10px 24px; background: #6ec5ff; color: #0a1929; font-family: var(--font-mincho); font-weight: 600; font-size: 12px; letter-spacing: 0.2em; }
+.scene-b1-3 .bottom { display: flex; justify-content: space-between; }
+.scene-b1-3 .bottom-text { font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.5); letter-spacing: 0.3em; }
+
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">B—01</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">B-01 產品功能片</span>
+    </div>
+    <div class="page-num">B — 01</div>
+    <div class="page-label-en">BRAND FILM · PRODUCT</div>
+    <h1 class="page-title">產品功能片<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">六十秒橫式產品介紹影片,深藍科技質感,適合 3C、軟體、工業設計類產品。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版以低解析度與浮水印呈現。實際成品為 4K 橫式影片,含 UI 動態元素、產品 3D 旋轉、英文字幕。</div>
+
+      <div class="field-group">
+        <label class="field-label">影片類型標籤<span class="count" id="count-tag">0 / 24</span></label>
+        <input type="text" class="field-input" id="tag" maxlength="24" value="PRODUCT FILM · 60s">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">英文小標<span class="count" id="count-en">0 / 16</span></label>
+        <input type="text" class="field-input" id="en" maxlength="16" value="Introducing">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">產品名稱<span class="count" id="count-name">0 / 12</span></label>
+        <input type="text" class="field-input" id="name" maxlength="12" value="智慧科技 第三代">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">產品標語<span class="count" id="count-tagline">0 / 28</span></label>
+        <input type="text" class="field-input" id="tagline" maxlength="28" value="為現代生活重新設計,從每一個細節改變使用體驗">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">功能 1 標題<span class="count" id="count-f1">0 / 6</span></label>
+        <input type="text" class="field-input" id="f1" maxlength="6" value="智能感測">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">功能 1 描述<span class="count" id="count-f1d">0 / 14</span></label>
+        <input type="text" class="field-input" id="f1d" maxlength="14" value="AI 即時辨識使用情境">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">功能 2 標題<span class="count" id="count-f2">0 / 6</span></label>
+        <input type="text" class="field-input" id="f2" maxlength="6" value="節能設計">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">功能 2 描述<span class="count" id="count-f2d">0 / 14</span></label>
+        <input type="text" class="field-input" id="f2d" maxlength="14" value="耗電量降低 40%">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">功能 3 標題<span class="count" id="count-f3">0 / 6</span></label>
+        <input type="text" class="field-input" id="f3" maxlength="6" value="耐用材質">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">功能 3 描述<span class="count" id="count-f3d">0 / 14</span></label>
+        <input type="text" class="field-input" id="f3d" maxlength="14" value="航太級鋁合金外殼">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">結尾標籤<span class="count" id="count-end">0 / 8</span></label>
+        <input type="text" class="field-input" id="end" maxlength="8" value="03 / 03">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">行動呼籲<span class="count" id="count-cta">0 / 14</span></label>
+        <input type="text" class="field-input" id="cta" maxlength="14" value="前往官網,搶先體驗">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">網址按鈕<span class="count" id="count-btn">0 / 24</span></label>
+        <input type="text" class="field-input" id="btn" maxlength="24" value="www.yourbrand.com">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">版權資訊<span class="count" id="count-copy">0 / 24</span></label>
+        <input type="text" class="field-input" id="copy" maxlength="24" value="© 2026 YOUR BRAND">
+        
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=B-01" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">B-01 · LIVE PREVIEW</div>
+          <h3>產品功能片</h3>
+          <div class="en">Product Film</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>12,800</div>
+          <div class="price-note">60 SEC · 16:9 4K</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        
+        <div class="tv-frame">
+          <div class="phone-label">SCENE 01 · INTRO</div>
+          <div class="tv-screen"><div class="scene scene-b1-1">
+            <div class="top"><span class="top-tag" id="p-tag">PRODUCT FILM · 60s</span><span class="top-time">00:00 / 01:00</span></div>
+            <div class="body">
+              <div class="pre-en" id="p-en">Introducing</div>
+              <div class="product-name" id="p-name">智慧科技 第三代</div>
+              <div class="tagline" id="p-tagline">為現代生活重新設計,從每一個細節改變使用體驗</div>
+            </div>
+            <div class="bottom"><span class="bottom-en">A KLY. STUDIO FILM</span><div class="bottom-dot"><span></span><span></span><span></span></div></div>
+</div></div>
+        </div>
+        <div class="tv-frame">
+          <div class="phone-label">SCENE 02 · FEATURES</div>
+          <div class="tv-screen"><div class="scene scene-b1-2">
+            <div class="top-row"><span class="top-tag">KEY FEATURES</span><span class="top-tag">02 / 03</span></div>
+            <div class="features">
+              <div class="feature-cell"><span class="feat-num">01</span><div><div class="feat-name" id="p-f1">智能感測</div><div class="feat-desc" id="p-f1d">AI 即時辨識使用情境</div></div></div>
+              <div class="feature-cell"><span class="feat-num">02</span><div><div class="feat-name" id="p-f2">節能設計</div><div class="feat-desc" id="p-f2d">耗電量降低 40%</div></div></div>
+              <div class="feature-cell"><span class="feat-num">03</span><div><div class="feat-name" id="p-f3">耐用材質</div><div class="feat-desc" id="p-f3d">航太級鋁合金外殼</div></div></div>
+            </div>
+            <div class="bottom-row"><span class="bottom-text">SCROLL FOR DETAILS</span><span class="bottom-text">→</span></div>
+</div></div>
+        </div>
+        <div class="tv-frame">
+          <div class="phone-label">SCENE 03 · CTA</div>
+          <div class="tv-screen"><div class="scene scene-b1-3">
+            <div class="top"><span class="top-tag">SHOP NOW</span><span class="top-tag" id="p-end">03 / 03</span></div>
+            <div class="body">
+              <div class="body-en">AVAILABLE NOW</div>
+              <div class="cta-text" id="p-cta">前往官網,搶先體驗</div>
+              <div class="cta-btn" id="p-btn">www.yourbrand.com</div>
+            </div>
+            <div class="bottom"><span class="bottom-text">— END —</span><span class="bottom-text" id="p-copy">© 2026 YOUR BRAND</span></div>
+</div></div>
+        </div>
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為高畫質,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">橫式 16:9</div><div class="value-en">3840 × 2160 px</div></div>
+      <div class="info-cell"><div class="label">DURATION</div><div class="value">60 秒</div><div class="value-en">產品介紹結構</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">10 工作天</div><div class="value-en">Within 10 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">MP4 H.264</div><div class="value-en">4K + 1080p</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>60 秒橫式產品介紹影片(4K)</li>
+    <li>深藍科技質感調色</li>
+    <li>產品功能 UI 動態圖示</li>
+    <li>專屬電子配樂</li>
+    <li>中英字幕雙版本</li>
+    <li>官網嵌入版本(去除浮水印)</li>
+    <li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>3C、消費電子產品</li>
+    <li>軟體、SaaS、APP</li>
+    <li>工業設計、智能裝置</li>
+    <li>科技新創 / 募資專案</li>
+    <li>醫療器材、實驗器具</li>
+    <li>汽車、機車品牌</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=B-01" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields(
+  [{ id: 'tag', preview: 'p-tag', count: 'count-tag', max: 24 }, { id: 'en', preview: 'p-en', count: 'count-en', max: 16 }, { id: 'name', preview: 'p-name', count: 'count-name', max: 12 }, { id: 'tagline', preview: 'p-tagline', count: 'count-tagline', max: 28 }, { id: 'f1', preview: 'p-f1', count: 'count-f1', max: 6 }, { id: 'f1d', preview: 'p-f1d', count: 'count-f1d', max: 14 }, { id: 'f2', preview: 'p-f2', count: 'count-f2', max: 6 }, { id: 'f2d', preview: 'p-f2d', count: 'count-f2d', max: 14 }, { id: 'f3', preview: 'p-f3', count: 'count-f3', max: 6 }, { id: 'f3d', preview: 'p-f3d', count: 'count-f3d', max: 14 }, { id: 'end', preview: 'p-end', count: 'count-end', max: 8 }, { id: 'cta', preview: 'p-cta', count: 'count-cta', max: 14 }, { id: 'btn', preview: 'p-btn', count: 'count-btn', max: 24 }, { id: 'copy', preview: 'p-copy', count: 'count-copy', max: 24 }],
+  {tag: "PRODUCT FILM · 60s", en: "Introducing", name: "智慧科技 第三代", tagline: "為現代生活重新設計,從每一個細節改變使用體驗", f1: "智能感測", f1d: "AI 即時辨識使用情境", f2: "節能設計", f2d: "耗電量降低 40%", f3: "耐用材質", f3d: "航太級鋁合金外殼", end: "03 / 03", cta: "前往官網,搶先體驗", btn: "www.yourbrand.com", copy: "© 2026 YOUR BRAND"}
+);
+</script>
+</body>
+</html>

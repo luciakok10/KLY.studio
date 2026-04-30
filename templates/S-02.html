@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S-02 月度貼文集 · 電商版模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+
+.scene-feed-1 { background: #fff; color: #1a1a1a; padding: 20px; display: flex; flex-direction: column; }
+.scene-feed-1::before { content: ''; position: absolute; top: 14px; left: 14px; right: 14px; bottom: 14px; border: 1px solid #1a1a1a; }
+.scene-feed-1 > * { position: relative; z-index: 1; }
+.scene-feed-1 .top-row { padding: 6px 0 12px; display: flex; justify-content: space-between; }
+.scene-feed-1 .top-tag, .scene-feed-1 .top-num { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3em; }
+.scene-feed-1 .top-num { color: #b85a48; }
+.scene-feed-1 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-feed-1 .pre { font-family: var(--font-serif-en); font-style: italic; font-size: 12px; color: #1a1a1a; letter-spacing: 0.3em; margin-bottom: 16px; text-transform: uppercase; }
+.scene-feed-1 .main { font-family: var(--font-mincho); font-weight: 700; font-size: 36px; line-height: 1.2; letter-spacing: 0.05em; word-break: break-word; margin-bottom: 12px; }
+.scene-feed-1 .desc { font-family: var(--font-serif-tc); font-weight: 300; font-size: 11px; line-height: 1.9; color: rgba(26,26,26,0.7); max-width: 80%; word-break: break-word; }
+.scene-feed-1 .bottom { padding-top: 12px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3em; color: rgba(26,26,26,0.5); text-align: center; }
+
+/* Post 2: 黑底 + 產品聚焦 */
+.scene-feed-2 { background: #1a1a1a; color: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.scene-feed-2::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.04) 0%, transparent 60%);
+}
+.scene-feed-2 > * { position: relative; z-index: 1; }
+.scene-feed-2 .top { display: flex; justify-content: space-between; }
+.scene-feed-2 .brand { font-family: var(--font-serif-en); font-style: italic; font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 0.3em; }
+.scene-feed-2 .new-tag { background: #b85a48; color: #fff; padding: 4px 10px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.25em; }
+.scene-feed-2 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px 0; }
+.scene-feed-2 .product-cn { font-family: var(--font-mincho); font-weight: 600; font-size: 26px; letter-spacing: 0.1em; line-height: 1.4; margin-bottom: 8px; word-break: break-word; }
+.scene-feed-2 .product-en { font-family: var(--font-serif-en); font-style: italic; font-size: 14px; color: rgba(255,255,255,0.6); letter-spacing: 0.2em; margin-bottom: 16px; }
+.scene-feed-2 .price-row { border-top: 1px solid rgba(255,255,255,0.15); border-bottom: 1px solid rgba(255,255,255,0.15); padding: 10px 24px; }
+.scene-feed-2 .price-was { font-family: var(--font-serif-en); font-size: 12px; text-decoration: line-through; color: rgba(255,255,255,0.4); margin-right: 8px; }
+.scene-feed-2 .price-now { font-family: var(--font-serif-en); font-size: 22px; color: #ffb86c; }
+.scene-feed-2 .bottom { text-align: center; font-family: var(--font-mono); font-size: 9px; color: rgba(255,255,255,0.5); letter-spacing: 0.3em; }
+
+/* Post 3: 紅色 promo */
+.scene-feed-3 { background: #b85a48; color: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.scene-feed-3::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, transparent 0, transparent 14px, rgba(255,255,255,0.04) 14px, rgba(255,255,255,0.04) 16px); }
+.scene-feed-3 > * { position: relative; z-index: 1; }
+.scene-feed-3 .top { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.3); }
+.scene-feed-3 .top-tag { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3em; }
+.scene-feed-3 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-feed-3 .promo-en { font-family: var(--font-serif-en); font-style: italic; font-size: 14px; letter-spacing: 0.3em; margin-bottom: 12px; }
+.scene-feed-3 .promo-num { font-family: var(--font-serif-en); font-size: 80px; font-weight: 600; line-height: 1; letter-spacing: 0.05em; }
+.scene-feed-3 .promo-suffix { font-family: var(--font-mincho); font-weight: 600; font-size: 18px; letter-spacing: 0.1em; margin-top: 4px; }
+.scene-feed-3 .promo-tc { font-family: var(--font-mincho); font-weight: 600; font-size: 16px; letter-spacing: 0.15em; margin-top: 16px; }
+.scene-feed-3 .bottom { text-align: center; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.3); font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3em; }
+
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">S—02</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">S-02 月度貼文集 · 電商版</span>
+    </div>
+    <div class="page-num">S — 02</div>
+    <div class="page-label-en">SOCIAL POST · MONTHLY E-COM SET</div>
+    <h1 class="page-title">月度貼文集 · 電商版<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">電商品牌專用,三十張貼文涵蓋新品、促銷、見證、節慶。黑白極簡風搭配紅色強調。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版僅顯示 3 種構圖樣式作為示範,實際購買為 30 張完整貼文集。</div>
+
+      <div class="field-group">
+        <label class="field-label">頂部標籤<span class="count" id="count-tag">0 / 16</span></label>
+        <input type="text" class="field-input" id="tag" maxlength="16" value="NEW ARRIVAL">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">英文小標<span class="count" id="count-pre">0 / 24</span></label>
+        <input type="text" class="field-input" id="pre" maxlength="24" value="Just Arrived">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">主標題<span class="count" id="count-main">0 / 8</span></label>
+        <input type="text" class="field-input" id="main" maxlength="8" value="新品上市">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">描述文字<span class="count" id="count-desc">0 / 28</span></label>
+        <input type="text" class="field-input" id="desc" maxlength="28" value="為您精選的本月新品,以極簡之美呈現生活">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">帳號 + 月份<span class="count" id="count-handle">0 / 24</span></label>
+        <input type="text" class="field-input" id="handle" maxlength="24" value="@yourbrand · MAY 2026">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">品牌名(英)<span class="count" id="count-brand">0 / 16</span></label>
+        <input type="text" class="field-input" id="brand" maxlength="16" value="YOUR BRAND">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">產品中文名<span class="count" id="count-product">0 / 12</span></label>
+        <input type="text" class="field-input" id="product" maxlength="12" value="經典款黑色針織衫">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">產品英文名<span class="count" id="count-product-en">0 / 24</span></label>
+        <input type="text" class="field-input" id="product-en" maxlength="24" value="Classic Knit Sweater">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">原價<span class="count" id="count-was">0 / 12</span></label>
+        <input type="text" class="field-input" id="was" maxlength="12" value="NT$ 2,280">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">特價<span class="count" id="count-now">0 / 12</span></label>
+        <input type="text" class="field-input" id="now" maxlength="12" value="NT$ 1,580">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">促銷期間<span class="count" id="count-period">0 / 12</span></label>
+        <input type="text" class="field-input" id="period" maxlength="12" value="5/1—5/7">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">折扣數字<span class="count" id="count-num">0 / 3</span></label>
+        <input type="text" class="field-input" id="num" maxlength="3" value="50">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">折扣單位<span class="count" id="count-suffix">0 / 8</span></label>
+        <input type="text" class="field-input" id="suffix" maxlength="8" value="% OFF">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">促銷主標<span class="count" id="count-promo-tc">0 / 10</span></label>
+        <input type="text" class="field-input" id="promo-tc" maxlength="10" value="全館限時優惠">
+        
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=S-02" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">S-02 · LIVE PREVIEW</div>
+          <h3>月度貼文集 · 電商版</h3>
+          <div class="en">Monthly Set · E-com</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>6,800</div>
+          <div class="price-note">30 POSTS · CANVA EDITABLE</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        
+        <div class="post-frame">
+          <div class="phone-label">POST 01 · NEW</div>
+          <div class="post-screen"><div class="scene scene-feed-1">
+            <div class="top-row"><span class="top-tag" id="p-tag">NEW ARRIVAL</span><span class="top-num">01 / 30</span></div>
+            <div class="body">
+              <div class="pre" id="p-pre">Just Arrived</div>
+              <div class="main" id="p-main">新品上市</div>
+              <div class="desc" id="p-desc">為您精選的本月新品,以極簡之美呈現生活</div>
+            </div>
+            <div class="bottom" id="p-handle">@yourbrand · MAY 2026</div>
+</div></div>
+        </div>
+        <div class="post-frame">
+          <div class="phone-label">POST 02 · PRODUCT</div>
+          <div class="post-screen"><div class="scene scene-feed-2">
+            <div class="top"><span class="brand" id="p-brand">YOUR BRAND</span><span class="new-tag">NEW</span></div>
+            <div class="body">
+              <div class="product-cn" id="p-product">經典款黑色針織衫</div>
+              <div class="product-en" id="p-product-en">Classic Knit Sweater</div>
+              <div class="price-row"><span class="price-was" id="p-was">NT$ 2,280</span><span class="price-now" id="p-now">NT$ 1,580</span></div>
+            </div>
+            <div class="bottom">— SHOP NOW —</div>
+</div></div>
+        </div>
+        <div class="post-frame">
+          <div class="phone-label">POST 03 · SALE</div>
+          <div class="post-screen"><div class="scene scene-feed-3">
+            <div class="top"><span class="top-tag">FLASH</span><span class="top-tag" id="p-period">5/1—5/7</span></div>
+            <div class="body">
+              <div class="promo-en">UP TO</div>
+              <div class="promo-num" id="p-num">50</div>
+              <div class="promo-suffix" id="p-suffix">% OFF</div>
+              <div class="promo-tc" id="p-promo-tc">全館限時優惠</div>
+            </div>
+            <div class="bottom">SHOP THE LINK IN BIO</div>
+</div></div>
+        </div>
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為高畫質,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">方形 1:1</div><div class="value-en">1080 × 1080 px</div></div>
+      <div class="info-cell"><div class="label">QUANTITY</div><div class="value">30 張</div><div class="value-en">5 種風格</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">7 工作天</div><div class="value-en">Within 7 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">PNG + Canva</div><div class="value-en">可編輯模板</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>30 張高解析貼文(1080×1080 PNG)</li>
+    <li>新品 / 促銷 / 見證 / 節慶 / 知識五型</li>
+    <li>Canva 可編輯模板連結</li>
+    <li>配色支援黑白與品牌色雙版本</li>
+    <li>客製品牌字型整合</li>
+    <li>貼文文案撰寫(可選)</li>
+    <li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>時尚、服飾電商品牌</li>
+    <li>美妝、保養品牌</li>
+    <li>生活風格、家飾品牌</li>
+    <li>3C、配件電商</li>
+    <li>訂閱盒、訂閱制服務</li>
+    <li>單品牌精品電商</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=S-02" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields(
+  [{ id: 'tag', preview: 'p-tag', count: 'count-tag', max: 16 }, { id: 'pre', preview: 'p-pre', count: 'count-pre', max: 24 }, { id: 'main', preview: 'p-main', count: 'count-main', max: 8 }, { id: 'desc', preview: 'p-desc', count: 'count-desc', max: 28 }, { id: 'handle', preview: 'p-handle', count: 'count-handle', max: 24 }, { id: 'brand', preview: 'p-brand', count: 'count-brand', max: 16 }, { id: 'product', preview: 'p-product', count: 'count-product', max: 12 }, { id: 'product-en', preview: 'p-product-en', count: 'count-product-en', max: 24 }, { id: 'was', preview: 'p-was', count: 'count-was', max: 12 }, { id: 'now', preview: 'p-now', count: 'count-now', max: 12 }, { id: 'period', preview: 'p-period', count: 'count-period', max: 12 }, { id: 'num', preview: 'p-num', count: 'count-num', max: 3 }, { id: 'suffix', preview: 'p-suffix', count: 'count-suffix', max: 8 }, { id: 'promo-tc', preview: 'p-promo-tc', count: 'count-promo-tc', max: 10 }],
+  {tag: "NEW ARRIVAL", pre: "Just Arrived", main: "新品上市", desc: "為您精選的本月新品,以極簡之美呈現生活", handle: "@yourbrand · MAY 2026", brand: "YOUR BRAND", product: "經典款黑色針織衫", product-en: "Classic Knit Sweater", was: "NT$ 2,280", now: "NT$ 1,580", period: "5/1—5/7", num: "50", suffix: "% OFF", promo-tc: "全館限時優惠"}
+);
+</script>
+</body>
+</html>

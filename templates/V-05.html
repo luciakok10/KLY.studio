@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-05 限時促銷模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+
+.scene-1 {
+  background: #d63027; color: #fff;
+}
+.scene-1::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0, transparent 30px, rgba(0,0,0,0.08) 30px, rgba(0,0,0,0.08) 32px);
+}
+.scene-1 .s1-content { position: relative; z-index: 2; height: 100%; padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+.scene-1 .s1-tag-row { display: flex; justify-content: space-between; align-items: center; }
+.scene-1 .s1-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; }
+.scene-1 .s1-blink { width: 10px; height: 10px; background: #fff; border-radius: 50%; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+.scene-1 .s1-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-1 .s1-flash {
+  font-family: var(--font-serif-en); font-style: italic; font-size: 16px;
+  color: #fff; letter-spacing: 0.3em; margin-bottom: 14px;
+}
+.scene-1 .s1-headline {
+  font-family: var(--font-mincho); font-weight: 800; font-size: 56px;
+  line-height: 1; letter-spacing: 0.05em; margin-bottom: 12px; word-break: break-word;
+}
+.scene-1 .s1-sub { font-family: var(--font-mincho); font-weight: 500; font-size: 16px; letter-spacing: 0.15em; }
+.scene-1 .s1-bottom-row { border-top: 2px solid rgba(255,255,255,0.4); padding-top: 12px; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.25em; }
+
+/* Scene 2: 倒數 */
+.scene-2 { background: #fff; color: #d63027; display: flex; flex-direction: column; }
+.scene-2 .s2-top {
+  background: #d63027; color: #fff; padding: 14px 22px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.3em;
+  display: flex; justify-content: space-between;
+}
+.scene-2 .s2-mid {
+  flex: 1; padding: 28px 22px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+}
+.scene-2 .s2-label-1 {
+  font-family: var(--font-mincho); font-weight: 500; font-size: 14px;
+  letter-spacing: 0.15em; margin-bottom: 12px; color: rgba(214,48,39,0.8);
+}
+.scene-2 .countdown { display: flex; gap: 6px; margin-bottom: 16px; }
+.scene-2 .countdown-cell {
+  background: #d63027; color: #fff;
+  width: 44px; padding: 12px 0;
+  font-family: var(--font-serif-en); font-size: 24px; line-height: 1;
+  text-align: center; font-weight: 500;
+}
+.scene-2 .countdown-cell .label { display: block; font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.2em; margin-top: 4px; opacity: 0.7; }
+.scene-2 .s2-end {
+  font-family: var(--font-mincho); font-weight: 600; font-size: 16px;
+  letter-spacing: 0.12em; word-break: break-word;
+}
+.scene-2 .s2-bottom { background: #d63027; color: #fff; padding: 14px 22px; text-align: center; font-family: var(--font-mincho); font-weight: 500; font-size: 12px; letter-spacing: 0.2em; }
+
+/* Scene 3: 折扣 + CTA */
+.scene-3 { background: #d63027; color: #fff; }
+.scene-3::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 50% 100%, rgba(0,0,0,0.3) 0%, transparent 60%);
+}
+.scene-3 .s3-content { position: relative; z-index: 2; height: 100%; padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+.scene-3 .s3-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; align-self: flex-start; }
+.scene-3 .s3-discount-circle {
+  width: 180px; height: 180px; border-radius: 50%;
+  background: #fff; color: #d63027;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 4px dashed #d63027; box-shadow: 0 0 0 8px #fff;
+  margin: 12px 0;
+}
+.scene-3 .s3-discount-num {
+  font-family: var(--font-serif-en); font-size: 64px; font-weight: 600; line-height: 1; font-style: italic;
+}
+.scene-3 .s3-discount-suffix {
+  font-family: var(--font-mincho); font-weight: 600; font-size: 14px;
+  letter-spacing: 0.1em; margin-top: 4px;
+}
+.scene-3 .s3-cta { font-family: var(--font-mincho); font-weight: 700; font-size: 22px; letter-spacing: 0.15em; word-break: break-word; max-width: 200px; line-height: 1.4; }
+.scene-3 .s3-bottom { font-family: var(--font-serif-en); font-style: italic; font-size: 10px; letter-spacing: 0.3em; opacity: 0.8; }
+
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">V—05</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">V-05 限時促銷</span>
+    </div>
+    <div class="page-num">V — 05</div>
+    <div class="page-label-en">SHORT VIDEO · SALE ALERT</div>
+    <h1 class="page-title">限時促銷<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">十五秒的瞬間告知,週年慶、黃金檔期、限時閃購首選模板。純色色塊 + 倒數設計。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版以低解析度與浮水印呈現。實際成品包含節奏明快的剪輯、警示音效、倒數動畫。</div>
+
+      <div class="field-group">
+        <label class="field-label">英文 Hook<span class="count" id="count-flash">0 / 16</span></label>
+        <input type="text" class="field-input" id="flash" maxlength="16" value="FLASH SALE">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">主標(極短)<span class="count" id="count-main">0 / 4</span></label>
+        <input type="text" class="field-input" id="main" maxlength="4" value="限時">
+        <div class="field-hint">建議 2 字最有力,例:限時、特賣、優惠。</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">副標<span class="count" id="count-sub">0 / 12</span></label>
+        <input type="text" class="field-input" id="sub" maxlength="12" value="期間限定優惠">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">倒數說明<span class="count" id="count-end">0 / 14</span></label>
+        <input type="text" class="field-input" id="end" maxlength="14" value="即將結束 · 把握最後機會">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">活動期間<span class="count" id="count-period">0 / 24</span></label>
+        <input type="text" class="field-input" id="period" maxlength="24" value="2026.05.01 — 2026.05.07">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">折扣數字<span class="count" id="count-num">0 / 3</span></label>
+        <input type="text" class="field-input" id="num" maxlength="3" value="50">
+        <div class="field-hint">純數字,折扣百分比或現金折抵。</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">折扣單位<span class="count" id="count-suffix">0 / 8</span></label>
+        <input type="text" class="field-input" id="suffix" maxlength="8" value="% OFF">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">CTA<span class="count" id="count-cta">0 / 8</span></label>
+        <input type="text" class="field-input" id="cta" maxlength="8" value="立即搶購">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">連結提示<span class="count" id="count-link">0 / 20</span></label>
+        <input type="text" class="field-input" id="link" maxlength="20" value="— LINK IN BIO —">
+        
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=V-05" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">V-05 · LIVE PREVIEW</div>
+          <h3>限時促銷</h3>
+          <div class="en">Sale Alert</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>2,200</div>
+          <div class="price-note">SINGLE TEMPLATE · 15 SEC</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 01 · ALERT</div>
+          <div class="phone-screen"><div class="scene scene-1">
+            <div class="s1-content">
+              <div class="s1-tag-row">
+                <span class="s1-tag">V-05 · SALE ALERT</span>
+                <span class="s1-blink"></span>
+              </div>
+              <div class="s1-body">
+                <div class="s1-flash" id="p-flash">FLASH SALE</div>
+                <div class="s1-headline" id="p-main">限時</div>
+                <div class="s1-sub" id="p-sub">期間限定優惠</div>
+              </div>
+              <div class="s1-bottom-row"><span>15 SEC</span><span>HURRY UP</span></div>
+            </div>
+          </div></div>
+        </div>
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 02 · TIMER</div>
+          <div class="phone-screen"><div class="scene scene-2">
+            <div class="s2-top"><span>COUNTDOWN</span><span id="p-tag">Sale Ends</span></div>
+            <div class="s2-mid">
+              <div class="s2-label-1">倒數結束</div>
+              <div class="countdown">
+                <div class="countdown-cell">02<span class="label">DAY</span></div>
+                <div class="countdown-cell">14<span class="label">HR</span></div>
+                <div class="countdown-cell">36<span class="label">MIN</span></div>
+              </div>
+              <div class="s2-end" id="p-end">即將結束 · 把握最後機會</div>
+            </div>
+            <div class="s2-bottom" id="p-period">2026.05.01 — 2026.05.07</div>
+          </div></div>
+        </div>
+        <div class="phone-frame">
+          <div class="phone-label">SCENE 03 · OFFER</div>
+          <div class="phone-screen"><div class="scene scene-3">
+            <div class="s3-content">
+              <div class="s3-tag">SHOP NOW</div>
+              <div class="s3-discount-circle">
+                <div class="s3-discount-num" id="p-num">50</div>
+                <div class="s3-discount-suffix" id="p-suffix">% OFF</div>
+              </div>
+              <div class="s3-cta" id="p-cta">立即搶購</div>
+              <div class="s3-bottom" id="p-link">— LINK IN BIO —</div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為高畫質,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">直式 9:16</div><div class="value-en">1080 × 1920 px</div></div>
+      <div class="info-cell"><div class="label">DURATION</div><div class="value">15 秒</div><div class="value-en">快節奏剪輯</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">3 工作天</div><div class="value-en">Within 3 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">MP4 H.264</div><div class="value-en">含倒數秒數版</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>15 秒完整影片</li>
+    <li>純色高對比色塊設計</li>
+    <li>倒數動畫(可調整時間)</li>
+    <li>警示感配樂與音效</li>
+    <li>紅 / 黃 / 黑三色版本可選</li>
+    <li>快節奏剪輯</li>
+    <li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>週年慶、雙 11、雙 12 檔期</li>
+    <li>電商限時閃購</li>
+    <li>餐飲節慶優惠</li>
+    <li>會員專屬活動</li>
+    <li>清倉拍賣、跳樓大特賣</li>
+    <li>新店開幕優惠</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=V-05" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields(
+  [{ id: 'flash', preview: 'p-flash', count: 'count-flash', max: 16 }, { id: 'main', preview: 'p-main', count: 'count-main', max: 4 }, { id: 'sub', preview: 'p-sub', count: 'count-sub', max: 12 }, { id: 'end', preview: 'p-end', count: 'count-end', max: 14 }, { id: 'period', preview: 'p-period', count: 'count-period', max: 24 }, { id: 'num', preview: 'p-num', count: 'count-num', max: 3 }, { id: 'suffix', preview: 'p-suffix', count: 'count-suffix', max: 8 }, { id: 'cta', preview: 'p-cta', count: 'count-cta', max: 8 }, { id: 'link', preview: 'p-link', count: 'count-link', max: 20 }],
+  {flash: "FLASH SALE", main: "限時", sub: "期間限定優惠", end: "即將結束 · 把握最後機會", period: "2026.05.01 — 2026.05.07", num: "50", suffix: "% OFF", cta: "立即搶購", link: "— LINK IN BIO —"}
+);
+</script>
+</body>
+</html>

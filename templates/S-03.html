@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S-03 節慶檔期包模板試用｜KLY. studio 柯研所</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="tryout.css">
+<style>
+
+.scene-fest-1 { background: #5a1a14; color: #f4d4a8; padding: 22px; display: flex; flex-direction: column; }
+.scene-fest-1::before {
+  content: ''; position: absolute; inset: 16px;
+  border: 1px solid rgba(244,212,168,0.4);
+}
+.scene-fest-1::after {
+  content: ''; position: absolute; inset: 24px;
+  border: 1px solid rgba(244,212,168,0.2);
+}
+.scene-fest-1 > * { position: relative; z-index: 1; }
+.scene-fest-1 .top-row { display: flex; justify-content: center; padding-top: 12px; }
+.scene-fest-1 .top-en { font-family: var(--font-serif-en); font-style: italic; font-size: 11px; letter-spacing: 0.4em; color: rgba(244,212,168,0.7); }
+.scene-fest-1 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.scene-fest-1 .seal { width: 32px; height: 32px; border: 1px solid #f4d4a8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mincho); font-weight: 600; font-size: 14px; margin-bottom: 12px; color: #f4d4a8; }
+.scene-fest-1 .festival-name { font-family: var(--font-mincho); font-weight: 600; font-size: 38px; line-height: 1.3; letter-spacing: 0.2em; color: #f4d4a8; word-break: break-word; }
+.scene-fest-1 .festival-en { font-family: var(--font-serif-en); font-style: italic; font-size: 13px; letter-spacing: 0.3em; color: rgba(244,212,168,0.7); margin-top: 12px; }
+.scene-fest-1 .bottom-row { padding-bottom: 12px; text-align: center; font-family: var(--font-mincho); font-size: 11px; letter-spacing: 0.2em; color: rgba(244,212,168,0.6); }
+
+/* Post 2: 金邊禮盒 */
+.scene-fest-2 { background: linear-gradient(135deg, #6b1f17 0%, #3d0e0a 100%); color: #f4d4a8; padding: 24px; display: flex; flex-direction: column; }
+.scene-fest-2 > * { position: relative; z-index: 1; }
+.scene-fest-2::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 50% 30%, rgba(244,212,168,0.1) 0%, transparent 50%); }
+.scene-fest-2 .top { text-align: center; padding-bottom: 14px; border-bottom: 1px solid rgba(244,212,168,0.3); }
+.scene-fest-2 .top-en { font-family: var(--font-serif-en); font-style: italic; font-size: 11px; letter-spacing: 0.35em; color: rgba(244,212,168,0.7); margin-bottom: 4px; }
+.scene-fest-2 .top-tc { font-family: var(--font-mincho); font-weight: 500; font-size: 14px; letter-spacing: 0.25em; color: #f4d4a8; }
+.scene-fest-2 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px 0; }
+.scene-fest-2 .gift-name { font-family: var(--font-mincho); font-weight: 600; font-size: 24px; letter-spacing: 0.15em; word-break: break-word; line-height: 1.4; margin-bottom: 12px; color: #f4d4a8; }
+.scene-fest-2 .gift-desc { font-family: var(--font-serif-tc); font-weight: 300; font-size: 11px; line-height: 1.9; color: rgba(244,212,168,0.7); letter-spacing: 0.06em; word-break: break-word; max-width: 85%; }
+.scene-fest-2 .price-tag { display: inline-flex; align-items: baseline; gap: 4px; padding: 8px 20px; border: 1px solid rgba(244,212,168,0.4); margin-top: 14px; }
+.scene-fest-2 .price-cur { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; }
+.scene-fest-2 .price-num { font-family: var(--font-serif-en); font-size: 18px; }
+.scene-fest-2 .bottom { text-align: center; padding-top: 12px; border-top: 1px solid rgba(244,212,168,0.3); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.3em; color: rgba(244,212,168,0.5); }
+
+/* Post 3: 祝福訊息 */
+.scene-fest-3 { background: #f4d4a8; color: #5a1a14; padding: 22px; display: flex; flex-direction: column; }
+.scene-fest-3::before {
+  content: ''; position: absolute; inset: 14px;
+  border: 1px solid #5a1a14;
+  background-image: radial-gradient(circle at 50% 50%, rgba(90,26,20,0.04) 0%, transparent 60%);
+}
+.scene-fest-3 > * { position: relative; z-index: 1; }
+.scene-fest-3 .top-en { text-align: center; font-family: var(--font-serif-en); font-style: italic; font-size: 11px; letter-spacing: 0.35em; padding: 12px 0; }
+.scene-fest-3 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8px; }
+.scene-fest-3 .blessing { font-family: var(--font-mincho); font-weight: 600; font-size: 28px; line-height: 1.6; letter-spacing: 0.2em; color: #5a1a14; word-break: break-word; }
+.scene-fest-3 .blessing-from { font-family: var(--font-serif-tc); font-weight: 400; font-size: 11px; color: rgba(90,26,20,0.6); letter-spacing: 0.15em; margin-top: 16px; }
+.scene-fest-3 .bottom { text-align: center; padding-bottom: 8px; font-family: var(--font-mincho); font-weight: 500; font-size: 11px; letter-spacing: 0.25em; color: rgba(90,26,20,0.7); }
+
+</style>
+</head>
+<body class="no-select">
+
+<nav>
+  <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+  <div class="nav-links">
+    <a href="../templates.html">模板</a><a href="../films.html">影像作品</a>
+    <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於</a>
+  </div>
+  <a href="../contact.html" class="nav-cta">聯絡我們</a>
+  <button class="nav-mobile-trigger">MENU</button>
+</nav>
+<div class="mobile-menu">
+  <button class="mobile-menu-close">×</button>
+  <a href="../index.html">首頁</a><a href="../templates.html">模板一覽</a><a href="../films.html">影像作品</a>
+  <a href="../graphic.html">平面作品</a><a href="../bundles.html">組合方案</a><a href="../about.html">關於工作室</a>
+  <a href="../process.html">服務流程</a><a href="../contact.html">聯絡我們</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-bg-text">S—03</div>
+  <div class="page-header-content">
+    <div class="breadcrumb">
+      <a href="../index.html">首頁</a><span class="sep">/</span>
+      <a href="../templates.html">模板一覽</a><span class="sep">/</span>
+      <span class="current">S-03 節慶檔期包</span>
+    </div>
+    <div class="page-num">S — 03</div>
+    <div class="page-label-en">SOCIAL POST · FESTIVAL PACK</div>
+    <h1 class="page-title">節慶檔期包<span class="em-en">Try it.</span></h1>
+    <p class="page-desc">針對單一節慶或檔期(如春節、中秋、聖誕),十張完整貼文素材包,可即時上架使用。</p>
+  </div>
+</header>
+
+<section class="tryout-section">
+  <div class="tryout-grid">
+
+    <div class="editor-panel">
+      <div class="editor-header">
+        <div class="label">— EDIT YOUR CONTENT</div>
+        <h2>輸入您的內容</h2>
+        <div class="en">Live Preview Editor</div>
+      </div>
+      <div class="editor-tip">※ 試用版顯示 3 張代表性貼文(封面、商品、祝福)。實際購買為 10 張完整檔期貼文。</div>
+
+      <div class="field-group">
+        <label class="field-label">節慶英文<span class="count" id="count-en">0 / 28</span></label>
+        <input type="text" class="field-input" id="en" maxlength="28" value="CHINESE NEW YEAR 2026">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">節慶中文名<span class="count" id="count-name">0 / 8</span></label>
+        <input type="text" class="field-input" id="name" maxlength="8" value="新春賀歲">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">節慶副標(英)<span class="count" id="count-en2">0 / 28</span></label>
+        <input type="text" class="field-input" id="en2" maxlength="28" value="A New Beginning">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">檔期日期<span class="count" id="count-date">0 / 28</span></label>
+        <input type="text" class="field-input" id="date" maxlength="28" value="2026.02.10 — 2026.02.17">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">商品分類<span class="count" id="count-gift-title">0 / 12</span></label>
+        <input type="text" class="field-input" id="gift-title" maxlength="12" value="節慶限定禮盒">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">商品名稱<span class="count" id="count-gift">0 / 10</span></label>
+        <input type="text" class="field-input" id="gift" maxlength="10" value="招福迎春禮盒">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">商品描述<span class="count" id="count-gift-desc">0 / 28</span></label>
+        <input type="text" class="field-input" id="gift-desc" maxlength="28" value="嚴選四款新春賀禮,以匠心包裝,獻給最重要的人">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">商品價格<span class="count" id="count-price">0 / 10</span></label>
+        <input type="text" class="field-input" id="price" maxlength="10" value="1,888">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">祝福語(可換行)<span class="count" id="count-wish">0 / 16</span></label>
+        <input type="text" class="field-input" id="wish" maxlength="16" value="恭賀新禧 萬事如意">
+        <div class="field-hint">建議 4 字 + 4 字結構,顯示時自動分行。</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">祝福署名<span class="count" id="count-from">0 / 24</span></label>
+        <input type="text" class="field-input" id="from" maxlength="24" value="— from KLY. studio">
+        
+      </div>
+      <div class="field-group">
+        <label class="field-label">節慶副題<span class="count" id="count-year">0 / 16</span></label>
+        <input type="text" class="field-input" id="year" maxlength="16" value="壹歲之始 · 萬象更新">
+        
+      </div>
+
+      <div class="editor-actions">
+        <a href="../contact.html?template=S-03" class="action-btn primary"><span>購買此模板</span><span>→</span></a>
+        <button class="action-btn ghost" id="reset-btn"><span>重設為預設文字</span></button>
+      </div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-meta">
+        <div class="preview-meta-left">
+          <div class="label">S-03 · LIVE PREVIEW</div>
+          <h3>節慶檔期包</h3>
+          <div class="en">Festival Pack</div>
+        </div>
+        <div class="preview-meta-right">
+          <div class="price"><span class="currency">NTD</span>2,800</div>
+          <div class="price-note">10 POSTS · ONE FESTIVAL</div>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        
+        <div class="post-frame">
+          <div class="phone-label">POST 01 · COVER</div>
+          <div class="post-screen"><div class="scene scene-fest-1">
+            <div class="top-row"><span class="top-en" id="p-en">CHINESE NEW YEAR 2026</span></div>
+            <div class="body">
+              <div class="seal">福</div>
+              <div class="festival-name" id="p-name">新春賀歲</div>
+              <div class="festival-en" id="p-en2">A New Beginning</div>
+            </div>
+            <div class="bottom-row" id="p-date">2026.02.10 — 2026.02.17</div>
+</div></div>
+        </div>
+        <div class="post-frame">
+          <div class="phone-label">POST 02 · GIFT</div>
+          <div class="post-screen"><div class="scene scene-fest-2">
+            <div class="top">
+              <div class="top-en">LIMITED EDITION</div>
+              <div class="top-tc" id="p-gift-title">節慶限定禮盒</div>
+            </div>
+            <div class="body">
+              <div class="gift-name" id="p-gift">招福迎春禮盒</div>
+              <div class="gift-desc" id="p-gift-desc">嚴選四款新春賀禮,以匠心包裝,獻給最重要的人</div>
+              <div class="price-tag"><span class="price-cur">NT$</span><span class="price-num" id="p-price">1,888</span></div>
+            </div>
+            <div class="bottom">— GIFT IDEAS —</div>
+</div></div>
+        </div>
+        <div class="post-frame">
+          <div class="phone-label">POST 03 · WISH</div>
+          <div class="post-screen"><div class="scene scene-fest-3">
+            <div class="top-en">— WITH BEST WISHES —</div>
+            <div class="body">
+              <div class="blessing" id="p-wish">恭賀新禧<br>萬事如意</div>
+              <div class="blessing-from" id="p-from">— from KLY. studio</div>
+            </div>
+            <div class="bottom" id="p-year">壹歲之始 · 萬象更新</div>
+</div></div>
+        </div>
+        <div class="watermark-overlay"><div class="watermark-text-grid" id="wm-grid"></div></div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 12px; line-height: 1.9; color: var(--ink-dim); letter-spacing: 0.08em; text-align: center;">※ 試用預覽以低解析度與浮水印呈現。實際成品為高畫質,無浮水印。</p>
+    </div>
+  </div>
+</section>
+
+<section class="template-info-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head-left"><div class="section-num">— 02</div><div class="section-label-en">TEMPLATE SPECS</div><h2 class="section-title">模板規格<span class="em-en">Specs</span></h2></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="label">FORMAT</div><div class="value">方形 1:1</div><div class="value-en">1080 × 1080 px</div></div>
+      <div class="info-cell"><div class="label">QUANTITY</div><div class="value">10 張</div><div class="value-en">單一節慶</div></div>
+      <div class="info-cell"><div class="label">DELIVERY</div><div class="value">5 工作天</div><div class="value-en">Within 5 days</div></div>
+      <div class="info-cell"><div class="label">FILE</div><div class="value">PNG + Canva</div><div class="value-en">可編輯模板</div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="container"><div class="spec-grid">
+  <div class="spec-block"><h4>模板包含內容</h4><span class="en">What's Included</span><ul class="spec-list">
+    <li>10 張節慶主題貼文</li>
+    <li>封面 / 商品 / 祝福 / 預告 / 倒數五型</li>
+    <li>可指定節慶(春節、中秋、聖誕、情人節等)</li>
+    <li>中式典雅金紅配色或品牌客製色</li>
+    <li>節慶專用書法字體可選</li>
+    <li>貼文文案範例</li>
+    <li>2 次免費修改</li>
+  </ul></div>
+  <div class="spec-block"><h4>適合的品牌類型</h4><span class="en">Best For</span><ul class="spec-list">
+    <li>禮盒、伴手禮品牌</li>
+    <li>中式餐廳、茶飲</li>
+    <li>糕餅、節慶食品</li>
+    <li>保養、美妝節慶檔期</li>
+    <li>電商週年慶 / 節慶促銷</li>
+    <li>文創品牌節慶推廣</li>
+  </ul></div>
+</div></div></section>
+
+<section style="background: var(--ink); color: var(--paper); padding: 100px 24px; text-align: center;">
+  <div class="container">
+    <div class="section-num" style="color: var(--accent-soft);">— 03</div>
+    <div class="section-label-en" style="color: var(--ink-mute);">READY TO ORDER</div>
+    <h2 class="section-title" style="color: var(--paper); margin-bottom: 32px;">喜歡這個模板嗎?<span class="em-en" style="color: var(--accent-soft);">Get yours.</span></h2>
+    <p style="max-width: 480px; margin: 0 auto 48px; color: var(--ink-mute); line-height: 2.2; letter-spacing: 0.1em;">點選下方按鈕填寫訂購資訊,我們將在 24 小時內回覆。</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+      <a href="../contact.html?template=S-03" class="btn-primary" style="background: var(--paper); color: var(--ink); border-color: var(--paper);"><span>訂購此模板</span><span>→</span></a>
+      <a href="../templates.html" class="btn-link" style="color: var(--paper); border-color: rgba(255,255,255,0.3);">看其他模板 <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><span class="logo-en">KLY<span class="dot">.</span> studio</span><span class="logo-tc">柯研所</span></a>
+      <p>精選模板,細緻仕立。<br>自台中出發,為亞洲品牌服務。</p>
+    </div>
+    <div class="footer-col"><h5>SHOP</h5><ul><li><a href="../templates.html">模板一覽</a></li><li><a href="../bundles.html">組合方案</a></li><li><a href="../process.html">服務流程</a></li></ul></div>
+    <div class="footer-col"><h5>WORKS</h5><ul><li><a href="../films.html">影像作品</a></li><li><a href="../graphic.html">平面作品</a></li><li><a href="../about.html">關於工作室</a></li></ul></div>
+    <div class="footer-col"><h5>CONTACT</h5><ul><li><a href="https://www.youtube.com/@%E6%9F%AF%E5%A5%95%E4%BC%B6" target="_blank">YouTube</a></li><li><a href="https://www.behance.net/17ede82d" target="_blank">Behance</a></li><li><a href="../contact.html">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 KLY. STUDIO · 柯研所 · ALL RIGHTS RESERVED</span><span>MADE IN TAICHUNG</span></div>
+</footer>
+
+<div class="devtools-warning" id="devtools-warn">
+  <h2>⊘ Protected Preview</h2>
+  <p>偵測到開發者工具開啟。<br>本頁面為受保護的試用預覽,<br>請關閉開發者工具後重新整理頁面。</p>
+</div>
+
+<script src="../main.js"></script>
+<script src="tryout.js"></script>
+<script>
+KLYRegisterFields(
+  [{ id: 'en', preview: 'p-en', count: 'count-en', max: 28 }, { id: 'name', preview: 'p-name', count: 'count-name', max: 8 }, { id: 'en2', preview: 'p-en2', count: 'count-en2', max: 28 }, { id: 'date', preview: 'p-date', count: 'count-date', max: 28 }, { id: 'gift-title', preview: 'p-gift-title', count: 'count-gift-title', max: 12 }, { id: 'gift', preview: 'p-gift', count: 'count-gift', max: 10 }, { id: 'gift-desc', preview: 'p-gift-desc', count: 'count-gift-desc', max: 28 }, { id: 'price', preview: 'p-price', count: 'count-price', max: 10 }, { id: 'wish', preview: 'p-wish', count: 'count-wish', max: 16 }, { id: 'from', preview: 'p-from', count: 'count-from', max: 24 }, { id: 'year', preview: 'p-year', count: 'count-year', max: 16 }],
+  {en: "CHINESE NEW YEAR 2026", name: "新春賀歲", en2: "A New Beginning", date: "2026.02.10 — 2026.02.17", gift-title: "節慶限定禮盒", gift: "招福迎春禮盒", gift-desc: "嚴選四款新春賀禮,以匠心包裝,獻給最重要的人", price: "1,888", wish: "恭賀新禧 萬事如意", from: "— from KLY. studio", year: "壹歲之始 · 萬象更新"}
+);
+</script>
+</body>
+</html>
